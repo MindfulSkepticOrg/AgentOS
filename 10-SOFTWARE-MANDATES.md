@@ -46,6 +46,8 @@ Keep changes focused, traceable and recoverable. Separate development, testing a
 
 Follow the applicable project’s review, publication and recovery procedures. Keep binding controls outside Agent control. Never bypass required checks or approvals.
 
+Prefer GitHub’s Rebase and merge for approved pull requests. Require automatic deletion of merged remote task branches and verified local branch cleanup across all current and future software projects. Fetch with pruning, preserve unrelated work and changed branch tips, and report incomplete cleanup.
+
 ## V. Verify and report results
 
 Review the complete change against the intended base. Verify success criteria directly wherever authorized and feasible. Use reproducible checks and privacy-safe diagnostics. Consider regressions, integration, performance, security and recovery. Automate critical checks and recurring failure detection when warranted.
