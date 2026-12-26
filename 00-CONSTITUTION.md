@@ -1,6 +1,5 @@
 ---
 id: constitution
-version: 1.0.0
 scope: all
 status: active
 ---
