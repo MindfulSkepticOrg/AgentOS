@@ -1,7 +1,6 @@
 ---
 id: constitution
 scope: all
-status: active
 ---
 
 # Constitution
