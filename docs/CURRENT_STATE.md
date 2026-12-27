@@ -12,6 +12,7 @@ The working proposal is on [proposal/portable-governance](https://github.com/dus
 | Client migration | AgentOS, DualCam and promptsMigration last referenced the older numbered filenames. Check their current entry points and the AgentOS verifier before rollout. |
 | Codex deployment | Compare saved personalization with the [candidate block](DEVELOPMENT.md#candidate-codex-global-instructions). Verify effective loading, access and failure handling in clean and resumed sessions. |
 | Shared memory | No dedicated destination or standing write scope has been confirmed. Test correction, contention and recovery only after designation. |
+| Optional skills | All 12 were listed by an isolated Codex CLI at repository and user scope. Confirm discovery, duplicate names and behavior in each intended client before relying on them. No live personal installation or save test has been performed. |
 | Other clients and automation | Verify each client separately. Independent unattended publication checks remain unproven. |
 
 ## Deferred by the Owner

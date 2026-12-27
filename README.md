@@ -9,6 +9,7 @@ The root contains [Human Mandates](HUMAN_MANDATES.md), the [Constitution](CONSTI
 - [Project goals and acceptance criteria](docs/PRODUCT.md) explain what success looks like.
 - [Architecture](docs/ARCHITECTURE.md) shows how the repositories and AI clients fit together.
 - [Development and setup](docs/DEVELOPMENT.md) includes the candidate Codex instructions.
+- [Optional skills](docs/DEVELOPMENT.md#optional-skills) cover planning, reviews, project coordination and memory maintenance.
 - [Current state](docs/CURRENT_STATE.md) and [decisions](docs/DECISIONS.md) explain what remains open and why the design evolved.
 
 This overview is informational. It grants no authority and defines no implementation requirements.

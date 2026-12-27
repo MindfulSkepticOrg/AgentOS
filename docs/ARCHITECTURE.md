@@ -6,6 +6,7 @@
 |---|---|---|
 | Governance root | [Human Mandates](../HUMAN_MANDATES.md), [Constitution](../CONSTITUTION.md), [software governance](../SOFTWARE.md) | Agents performing governed work |
 | Repository entry points and `docs/` | Orientation, design intent, decisions, setup, evidence and open questions | People and agents maintaining this project |
+| [Optional skills](../.agents/skills/) | One self-contained Markdown procedure per task. Skills have no independent authority. | Clients that discover or explicitly retrieve a selected skill |
 | Client settings | Installed discovery instructions and approved connections | One execution environment |
 | Product repositories | Local instructions, intended behavior, implementation, tests, decisions and risks | Agents working on that product |
 | Designated shared memory | Authorized reusable knowledge and preferences | Sessions with a relevant question and access |
