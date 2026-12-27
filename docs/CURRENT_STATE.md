@@ -16,7 +16,15 @@ The working proposal is on [proposal/portable-governance](https://github.com/dus
 
 ## Deferred by the Owner
 
-**Circular authority during governance development.** Which rules apply when an agent is evaluating changes to the rules for its own work? The Owner requested an explanation before implementation. Revisit with a concrete example of conflicting instructions. No resolution has been selected.
+**Circular authority during governance development.** Which rules apply when an agent is evaluating changes to the rules for its own work? The following options are for discussion only. No change to agent permissions or instructions has been approved here.
+
+**Owner’s proposal.** Put a short, visible restriction in the root [AGENTS.md](../AGENTS.md). An agent could suggest a change to its own instructions, but would need explicit human approval before editing, replacing, deleting or moving that file, even on the fork. General authorization to work on governance would not imply permission to change this restriction.
+
+**Why this may be enough.** The Owner expects to spot changes to a single named file in the PR’s changed-file list. With agent access to upstream limited to reads and the Owner personally reviewing and merging the final diff, an unexpected edit can be rejected before adoption. Verify those access limits and the final PR head before relying on this safeguard.
+
+**Remaining risk.** A rule in an editable file cannot enforce itself. For example, a proposed change might remove the approval requirement. A fresh Codex session opened on that fork could load the changed instructions before the Owner sees the PR. A new `AGENTS.override.md` or nested `AGENTS.md` could also change effective instructions without touching the root file.
+
+**Assessment for later review.** The fork and manual merge make a proportionate starting point for protecting upstream. If the Owner also wants protection during work on the fork, consider keeping the approval requirement in Owner-controlled global instructions as well. Review changes to instruction files and their discovery settings together. Test a fresh session on a disposable branch with a conflicting override before deciding whether any additional enforcement is warranted.
 
 ## Evidence limits
 
