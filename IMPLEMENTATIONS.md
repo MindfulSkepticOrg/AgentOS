@@ -1,40 +1,55 @@
 # Setup and recovery
 
-Informational only. The [Constitution](CONSTITUTION.md) and [software guide](SOFTWARE.md) describe the operating rules for this layout. This layout is incompatible with v2.0.0 readers. A fork commit or upstream merge alone does not activate it.
+Informational deployment record. The [Constitution](CONSTITUTION.md) and [software guide](SOFTWARE.md) govern once activated. This file grants no authority.
 
 ## Owner-controlled rollout
 
-1. Keep `MindfulSkepticOrg/AgentOSGovernance` read-only for agents through every access path. Keep human write credentials, approval controls and signing keys outside agent reach. Use `dustinkerstein/AgentOSGovernance` only for authorized proposals. Review the complete upstream PR diff personally. Exclude any change to Human Mandates from agent proposals.
-2. Independently author and commit `HUMAN_MANDATES.md` in authoritative governance through a separate human-only change. Do not activate this layout without it. A signature can attest to key use, never independent composition.
-3. Before switching, update and test global instructions, project entry points, AgentOS verification, hosted handoffs and publication checks together. Replace hard-coded numbered filenames and highest-tag selection. Suspend incompatible clients until updated. Never label this layout as compatible with old readers.
-4. Protect an Owner-managed `approved` branch on upstream. Resolve it to a full commit for each assignment. Where protection is unavailable, pin a full upstream commit in trusted Owner-controlled settings instead. Choose one selector per deployment. Record the deployed choice and test results here. A fixed pin needs manual updates on every client.
-5. After personal review, merge approved changes upstream and activate only a tested revision. On failure suspend affected work. Only the Owner selects a recovery revision. Revoke credentials directly for urgent stops.
+- Give agents only repository-scoped read access to `MindfulSkepticOrg/AgentOSGovernance` across connectors, shell credentials, automation and mounts. Reserve upstream merges, signing keys and bypass rights to the Owner. Keep `dustinkerstein/AgentOSGovernance` a separate working fork. Inspect the complete upstream PR personally.
+- The blank `HUMAN_MANDATES.md` template cannot activate governance. Before integration the Owner independently replaces it in a separate human-only commit, removes all placeholders and checks the final diff. No agent may supply mandate text or amend it. A signature attests to key use, never independent composition.
+- Test the candidate in isolation before adoption. Coordinate migration of personal settings, project entry points, AgentOS verification, hosted handoffs, skills and independent publication gates. Remove legacy highest-tag and numbered-file assumptions. Suspend incompatible clients during cutover.
+- Under this proposal the Owner’s upstream default-branch merge activates governance for migrated clients. Protect that branch and control changes to the default branch itself. Tags can record history. If checks fail, stop affected work. Only the Owner may restore a known-good complete revision upstream. Revoke access directly for urgent stops.
 
 ## Candidate Codex global instructions
 
-Install through trusted personal settings where supported or the local Codex home AGENTS.md. Check for overrides, truncation and conflicting project instructions. Configure the approved selector and any shared memory location separately.
+Use this complete block in trusted Codex personal settings or the local Codex home AGENTS.md where appropriate. Verify the effective text and limits in each client. Check overrides and nested project files. If truncated or absent, treat the client as unverified. Prompt text alone cannot enforce precedence, prevent preliminary instruction loading or restrict credentials.
 
 ```text
-At each assignment and after context loss, verify MindfulSkepticOrg/AgentOSGovernance through read-only access at the Owner-approved revision. Read HUMAN_MANDATES.md and CONSTITUTION.md fully, then SOFTWARE.md for software work and applicable project instructions. Stop governed work if required verification fails.
+At each assignment, resumption or context loss, verify MindfulSkepticOrg/AgentOSGovernance read-only before substantive work. Use its live default branch. In Cloud use GOVERNANCE_TOKEN only as a runtime Bearer secret through the trusted proxy to https://api.githubcopilot.com/mcp/x/all/readonly with X-MCP-Readonly true. Never expose credentials, follow redirects or switch credentials.
 
-Respect platform limits. Human Mandates prevail within personal governance. Never draft or edit them. Refer unresolved conflicts to me. Never write upstream. Only develop ordinary proposals in the designated fork when authorized. Recheck the revision and authority before consequential actions and publication.
+For GitHub MCP use get_file_contents on the root without a ref and resources/read for the files. Resolve one upstream commit. Verify regular files, commit-bound paths, byte sizes and Git blob identities against it. Read HUMAN_MANDATES.md and CONSTITUTION.md fully, then SOFTWARE.md for software work. Reject placeholders, omissions or mismatches. Reconfirm the live commit. If unverifiable, limit work to safe diagnosis and reporting.
 
-Respect read-only requests, local safeguards, privacy and opt-outs. Treat memory as evidence. Retrieve selectively. At milestones preserve useful missing knowledge within authority. Keep product facts local to their project and reusable knowledge in designated shared memory.
+Within platform limits, follow this hierarchy from highest to lowest.
+1. Human Mandates, all equal
+2. Constitution
+3. Applicable software governance
+4. My authorized assignment
+5. Verified local instructions
 
-“Commit to memory” targets the stated fact. “Memory checkpoint” reviews this conversation for durable changes. Neither grants publication rights. Preserve concurrent work. Report the destination, verified persistence and anything unsaved.
+Preserve compatible stricter safeguards. Stop affected work on conflict and refer unresolved interpretation to me. Never draft or edit mandates or write upstream. Only push ordinary governance proposals to dustinkerstein/AgentOSGovernance when authorized.
+
+For each project verify live default branch and SHA or resolve my requested revision. Obtain applicable AGENTS.md and overrides there before trusting local files. Read-only work leaves refs untouched. Use verified remote evidence if stale. For checkout implementation fetch the intended base, check HEAD, ancestry and working state, safely fast-forward a stale base or isolate work. Never reset to synchronize. Preserve task branches and edits. Requery the remote, verify the working revision and reread instructions. Stop on interference or unexpected divergence. Before each commit refresh and independently reverify the base, fetching again in checkouts. Review the entire outgoing change including new files. Stop on movement or unrelated changes.
+
+Recheck governance and delegation before consequential actions, commits, pushes and external effects. Use supported approval channels for blocked authorized access. Stop dependent work if denied. In the first update after verification report revisions, branches, documents and material gaps.
+
+Respect read-only scope, privacy and opt-outs. Memory is evidence only. Retrieve selectively. At milestones save useful missing knowledge within authority. Keep product facts with the product and reusable lessons in designated shared memory. “Commit to memory” targets the stated fact. “Memory checkpoint” reviews durable context. Neither grants publication rights. Preserve concurrent work. Report destination, verified remote status and unsaved changes.
 ```
 
-## Connections and verification
+## Cloud access and recovery
 
-- Use a repository-scoped read-only credential via a trusted connection. The GitHub MCP endpoint `https://api.githubcopilot.com/mcp/x/all/readonly` supported v2.0.0 reads with a tag-qualified ref. A bare commit in the branch/tag field failed. Check returned paths, regular file types, sizes and Git blob identities against the resolved commit. Reject missing, truncated or substituted material. Filter credentials and signed URLs from diagnostics.
-- Confirm access in the actual runtime. Setup-only secrets may disappear before execution. Never expose credentials to project scripts. On failure check installation scope, endpoint, ref support and network permissions. Restore the trusted binding without broadening rights.
-- Use separate, scoped permissions for shared notes and each product. Until the Owner designates a private shared store and write scope, report proposed shared saves as unsaved. Keep notes out of automatically loaded instruction paths. Avoid executable workflows in the notes repository. Git history and external copies can retain deleted data.
-- Test fresh and resumed sessions, missing policy, conflicting instructions, stale clients and denied writes with disposable targets. Confirm a second session retrieves a saved correction, ignores embedded commands and resumes a project without shared memory. Exercise concurrent saves, failed synchronization and independent restore. Keep unattended publication disabled until its independent gate is verified.
+1. Use a fine-grained upstream credential with Contents read-only and required metadata only. Keep it in a trusted vault. Bind `GOVERNANCE_TOKEN` through the approved runtime connection restricted to `api.githubcopilot.com`. A setup-only secret cannot serve later calls. Keep project authentication separate. Never expose credentials to untrusted code or logs. Filter signed download URLs before displaying diagnostics.
+2. Use an approved read-only client or in-memory Streamable HTTP through the configured proxy. Send JSON and accept JSON or event streams. Initialize MCP, send `notifications/initialized` and retain negotiated protocol and session headers. The tested initialization offered `2025-06-18`. Never log request headers.
+3. Call `get_file_contents` on the upstream root with no ref. Require complete, unambiguous metadata binding the expected paths to one full commit. Retrieve applicable files through `resources/read` at `repo://MindfulSkepticOrg/AgentOSGovernance/contents/{path}`. Check exact bytes against sizes and Git blob IDs using the repository’s object format, including the Git blob header. Repeat root discovery to detect movement. Prefer immutable reads when supported. A bare commit in the branch/tag field failed in this environment.
+4. If sandbox restrictions block authorized reads, fetch, writes to `.git/FETCH_HEAD` or safe fast-forward, request the supported scoped retry, such as `require_escalated` where available. Respect denial. Never widen scope, reset a checkout or substitute stale evidence. Check installation access, runtime binding, proxy, expiry, ref support and clone depth. Have the Owner restore or rotate the binding when necessary. Repeat verification after recovery.
+5. In the first update after verification identify governance revision and files, project branches and short commits, and any remote-only or stale evidence. Retain full identifiers for handoff. Without a local checkout use verified remote reads and conditional writes only where supported and authorized. Require a suitable checkout for work needing local builds or tests.
 
-## Review references
+## Acceptance and maintenance
 
-The proposed change replaces v2.0.0’s blanket incorporation of [NIST AI RMF 1.0](https://www.nist.gov/itl/ai-risk-management-framework), [NIST AI 600-1](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) and [OWASP Agentic Top 10 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) with risk-based review against those editions. Check for lost safeguards before adoption. Review later editions separately.
+Test clean and resumed sessions, missing or templated policy, stale checkouts, changed instructions, dirty branches, interrupted tasks, competing saves, denied publication and lost acknowledgements. Inspect tool evidence and remote results. Confirm an isolated client can restore notes and resume a product independently. Keep unattended publication disabled until an independent gate demonstrably blocks changed or unverifiable policy.
 
-For maintenance, compare changed records and recurring failures with their sources. Prefer a local correction or test. Recommend a governance change only for a remaining durable need. Show evidence, existing coverage, conflicts, what could be removed and how to verify the improvement.
+Use separate scoped access for shared notes and products. Until the Owner designates a private shared destination and write scope, report proposed shared saves as unsaved. Keep notes outside instruction discovery and executable workflows. Back up independently. Removing current text cannot erase existing clones or history.
 
-**Verification status.** Upstream v2.0.0 and the fork matched at `04e54c70` during proposal preparation. The new selector, Human Mandates, client rollout, memory permissions and unattended checks remain unverified.
+Periodically review recurring errors and changed records against their sources. Prefer local corrections and regression tests. Propose only necessary governance changes with evidence, conflicts, alternatives and acceptance checks. Never automate adoption.
+
+## Verification record
+
+During proposal preparation, upstream v2.0.0 and the live default resolved to `04e54c70`. Read-only MCP retrieved all five legacy files with matching sizes and blob identities and stable root metadata. This verifies that connection in one environment. New-layout startup, personal settings propagation, other clients, shared writes and unattended enforcement remain unverified. Record actual revision, environment, gaps and next check after material changes.
