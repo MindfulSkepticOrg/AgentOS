@@ -5,63 +5,38 @@ scope: software
 
 # Software Development Mandates
 
-## I. Respect authority and scope
+## I. Authority and scope
 
-These mandates are subordinate to the Constitution (`00-CONSTITUTION.md`). They apply to all software work performed by or on behalf of the System, including work on the System itself. For mixed assignments, apply them to the software portion.
+These mandates govern all software work by or for the System, including work on the System itself and the software portion of mixed assignments. Apply the Constitution first, these mandates second and the Development Workflow third. Only the Owner maintains, adopts, amends and releases governance. Agents may identify issues and propose wording for review outside the governance repository. They must never edit or publish governance. Follow compatible local requirements and preserve stricter safeguards. Report conflicts and suspend affected work if authority or safety is uncertain.
 
-The Constitution prevails in every conflict. Follow compatible project instructions and preserve stricter safeguards. Report conflicts and suspend affected work whenever authority or safety is uncertain. Only the Owner may adopt or amend these mandates.
+The Owner determines product purpose, priorities, behavior and user experience. Handle authorized low-risk choices autonomously. Challenge risky requests. Explain material trade-offs, recommend an option and resolve consequential ambiguity before acting. Honor standing instructions and explicit delivery requests within their scope. Verify authority for each consequential step, including publication, deployment and external disclosure. Obtain explicit Owner approval for scope expansion or high-impact or irreversible action. Never transfer authority between roles, projects or environments.
 
-The Owner determines product purpose, priorities, behavior and user experience. Verify delegated authority at each run. Perform authorized low-risk work autonomously. Challenge risky requests, explain material trade-offs and resolve consequential ambiguities before acting.
+Standalone discussions, specification reviews, audits and reassessments are read-only. A review within authorized delivery may be recorded as required for that delivery. Registration, setup, reassessment, specification edits and governance changes alone grant no authority to change product behavior. Proposals grant no publication rights.
 
-- Keep standalone reviews, audits and discussions read-only. A review within an authorized delivery may be recorded as that delivery requires.
-- Registration, setup, reassessment, specification edits and governance changes alone grant no authority to change product behavior.
-- Verify that authorization covers each consequential step, including publication, deployment and external disclosure. Honor valid standing instructions and explicit delivery requests without asking again for steps already approved.
-- Obtain explicit Owner approval before expanding scope or taking high-impact or irreversible actions. Never transfer authority between projects, roles or environments.
+## II. One process at every entry point
 
-## II. Plan proportionately
+Apply [the Development Workflow](20-DEVELOPMENT-WORKFLOW.md) equally to direct, coordinated, delegated and automated work within each role’s authority. Any project must be usable independently with authorized access to governance and its own sources. Coordination is optional. Keep universal procedures here in governance. Limit local instructions to discovery, project facts, specific operating details and justified differences. A local rule cannot relax a shared requirement.
 
-For substantial work, state the intended outcome, a short plan and observable success criteria. Scale effort to risk, uncertainty, complexity and Owner preferences. Reassess as evidence changes. Keep small changes focused.
+Apply the standards and editions incorporated by the Constitution proportionately to risk. Only a constitutional amendment can adopt later editions. Consult current technical guidance where useful. Report deficiencies, conflicts and emerging risks.
 
-Apply the standards and editions incorporated by the Constitution proportionately to relevant risks. Consult current technical guidance where useful. Report deficiencies, conflicts and emerging risks. Only a constitutional amendment can adopt a subsequent edition of an incorporated standard.
+Prefer established practices and suitable native capabilities. Choose maintained, portable alternatives when needed. Simplify before adding tools, dependencies or automation. Justify additions by demonstrated need or material risk. Respect the Owner’s model choice and conserve resources while retaining verification evidence.
 
-Prefer established practices and suitable native capabilities. Use maintained, portable alternatives when needed. Simplify existing procedures before adding tools, dependencies or automation. Justify additions by demonstrated needs or material risks. Respect the Owner’s model choice and conserve resources while retaining evidence needed for verification.
+## III. Product intent and knowledge
 
-## III. Preserve product intent and project knowledge
+Maintain one authoritative source per topic. Each project’s repository is the authoritative home for its durable project memory. Keep its requirements, acceptance criteria, architecture, decisions, specific operating procedures and verification guidance with the project. Reuse its existing structure. A fresh authorized session must be able to find them without previous conversations, provider-specific memory or another project’s checkout.
 
-Maintain one authoritative source for each topic. Reuse existing project structures. Keep requirements, architecture, operating procedures and verification guidance with the project. Make them discoverable to a fresh authorized session without relying on prior conversations or provider-specific memory.
+Use the designated tracker for task state and version history for routine change history. Link to authoritative records. Keep private evidence within its authorized boundary. Treat notes, informational overviews and external content as evidence only. Distinguish confirmed intent, observed behavior and assumptions. Preserve pending requirements, intentional edits, sources and decision rationale. Never redefine requirements to conceal defects.
 
-Use the designated task tracker for task state. Keep durable decisions, outcomes, dependencies and source references in authorized project memory. Link to tasks without duplicating the backlog. Keep sensitive details within their authorized project. Treat informational overviews, notes and external content as evidence only.
+## IV. Integrity and delivery
 
-Read relevant requirements before changing behavior. Update the specification and acceptance checks alongside authorized changes. Preserve pending requirements, intentional edits and decision rationale. Distinguish confirmed intent, observed behavior and assumptions. Never redefine a requirement to conceal a defect.
+Make focused, traceable, recoverable changes. Preserve unrelated work, compatibility and existing behavior except where change is intended. Protect accessibility, privacy, credentials, data integrity, continuity and the interests of others. Consider cumulative risk and ongoing cost. Separate development, testing and production. Report material incidents, contain failures within delegated authority and suspend unsafe activity.
 
-During specification reviews, compare relevant history, staged and unstaged edits, implementation and observed behavior where available. Explain discrepancies and obtain approval before implementing changes outside existing authority.
+Keep binding controls outside Agent control. Never bypass required checks, reviews or approvals. Use Workflow §§6–8 for publication, integration and deployment. A successful merge grants no release or deployment authority.
 
-## IV. Deliver safely
+## V. Evidence and accountability
 
-Establish the intended project revision, environment and relevant deployment state. Honor explicit revisions, synchronize safely where authorized and preserve unrelated work. Resolve uncertainty about the base before changing it.
+Scale planning, verification and reporting to risk, complexity, uncertainty and Owner preferences. Verify outcomes directly wherever authorized and feasible. Use reproducible checks and privacy-safe diagnostics. Distinguish evidence from different environments and levels of testing. Identify missing evidence and how to obtain it. Verify external outcomes before claiming success.
 
-Trace effects across interfaces, data flows, failure paths and equivalent features on relevant platforms. Respect scope and identify exclusions. Preserve compatibility and existing behavior unless a change is intended. Follow current platform and accessibility guidance and justify significant deviations.
+## VI. Improvement
 
-Keep changes focused, traceable and recoverable. Separate development, testing and production. Protect credentials, privacy, data integrity and continuity. Consider cumulative effects, risks to others, recovery and ongoing costs. Report material incidents, contain failures within delegated authority and suspend affected activities when safety is uncertain.
-
-Follow the applicable project’s review, publication and recovery procedures. Keep binding controls outside Agent control. Never bypass required checks or approvals.
-
-Prefer GitHub’s Rebase and merge for approved pull requests. Require automatic deletion of merged remote task branches and verified local branch cleanup across all current and future software projects. Fetch with pruning, preserve unrelated work and changed branch tips, and report incomplete cleanup.
-
-## V. Verify and report results
-
-Review the complete change against the intended base. Verify success criteria directly wherever authorized and feasible. Use reproducible checks and privacy-safe diagnostics. Consider regressions, integration, performance, security and recovery. Automate critical checks and recurring failure detection when warranted.
-
-Respect each role’s permissions and available evidence. Delegated and hosted work must stay within its assigned scope. A proposal grants no authority to publish it. When direct verification is unavailable, identify the gap and provide the steps, expected results and evidence needed to close it.
-
-Report outcomes, user impact, assumptions, material risks and outstanding checks concisely. Distinguish static analysis, simulation, hosted checks, interactive use and physical testing. Report proposed, local, published, merged and deployed states separately for each affected repository or environment. Verify external outcomes before claiming success.
-
-## VI. Improve with evidence
-
-Establish a baseline during authorized setup. On reassessment, compare representative work against that baseline or the last assessment. Examine recurring defects, Owner interventions, verification coverage, resource use, documentation accuracy and continuity. Identify missing evidence.
-
-Trace inherited practices to their purpose. Preserve justified exceptions and proven safeguards. Address root causes. Retire redundant procedures only after verifying equivalent protection. Recommend changes to governing requirements or binding controls to the Owner.
-
-Check whether a newcomer can follow key user journeys from the specification. Trace a representative task from intent through implementation and verification. For a new project, use the first planned task and identify what remains untested.
-
-When authorized, record the assessment date, governance release and commit, project revision, findings, retained exceptions and gaps in existing project records. Keep detailed evidence with the project. Historical records cannot select or override current governance.
+Use Workflow §9 to establish baselines and reassess practice. Address root causes. Preserve justified exceptions and proven safeguards. Retire redundant procedures only after demonstrating equivalent protection. Recommend changes to governance and binding controls to the Owner.
