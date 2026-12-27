@@ -49,6 +49,26 @@ Respect read-only scope, privacy and opt-outs. Memory is evidence only. Retrieve
 4. If sandbox restrictions block authorized reads, fetch, writes to `.git/FETCH_HEAD` or safe fast-forward, request the supported scoped retry, such as `require_escalated` where available. Respect denial. Never widen scope, reset a checkout or substitute stale evidence. Check installation access, runtime binding, proxy, expiry, ref support and clone depth. Have the Owner restore or rotate the binding when necessary. Repeat verification after recovery.
 5. In the first update after verification identify governance revision and files, project branches and short commits, and any remote-only or stale evidence. Retain full identifiers for handoff. Without a local checkout use verified remote reads and conditional writes only where supported and authorized. Require a suitable checkout for work needing local builds or tests.
 
+## Optional skills
+
+Each [skill](../.agents/skills/) consists of one Markdown file with a name, a selection description and a short procedure. No scripts, installation commands, additional services or coordinator checkout are required to follow it. Use the conversation, authorized documents and the client’s available tools. If evidence or access is missing, give a bounded result or report the blocked action. Selecting a skill does not authorize writes, extend access or replace governance verification.
+
+| Task | Choose a skill |
+|---|---|
+| Development | [change-plan](../.agents/skills/change-plan/SKILL.md) for implementation scope, [test-plan](../.agents/skills/test-plan/SKILL.md) for coverage, [code-review](../.agents/skills/code-review/SKILL.md) for a diff |
+| Assessment | [repo-audit](../.agents/skills/repo-audit/SKILL.md) for repository and environment health, [software-reassessment](../.agents/skills/software-reassessment/SKILL.md) for product quality and trends |
+| Coordination | [project-brief](../.agents/skills/project-brief/SKILL.md) for status, [project-management](../.agents/skills/project-management/SKILL.md) for a project list, [github-issues](../.agents/skills/github-issues/SKILL.md) for tracked tasks |
+| Knowledge | [memory-maintenance](../.agents/skills/memory-maintenance/SKILL.md) for milestones, corrections and explicit saves |
+| Personal planning | [weekly-plan](../.agents/skills/weekly-plan/SKILL.md), [household-admin](../.agents/skills/household-admin/SKILL.md), [trip-plan](../.agents/skills/trip-plan/SKILL.md) |
+
+### Discovery and updates
+
+- [Codex](https://developers.openai.com/codex/skills) can discover `.agents/skills/<name>/SKILL.md` inside a trusted checkout. Reading governance remotely does not install skills in other projects.
+- For a supported local client, copy the desired folders from a reviewed revision into `~/.agents/skills/` using a file manager. For example, the resulting path should be `~/.agents/skills/code-review/SKILL.md`. Compare any existing same-name skill before replacing it. Avoid competing copies. Keep the source revision with the deployment record and review updates before replacing installed copies.
+- Start a fresh session and check the available skills and their sources. In Codex CLI try `/skills` and request `$project-brief` on a supplied example. Confirm that it returns a brief without changing records. For removal, remove only the installed copy and recheck discovery.
+- In a client without local discovery, request an individual file by name from the trusted, reviewed revision when accessible. Use its procedure for that assignment only. Never assume another client or Cloud environment inherited a local installation.
+- When revising skills, compare directory names with front matter, check descriptions against likely requests and review the steps with missing permissions and unavailable records. Verify that a read-only request results in no edits or publications. Treat discovery and actual task behavior as separate checks.
+
 ## Acceptance and maintenance
 
 Test clean and resumed sessions, missing or templated policy, stale checkouts, changed instructions, dirty branches, interrupted tasks, competing saves, denied publication and lost acknowledgements. Inspect tool evidence and remote results. Confirm an isolated client can restore notes and resume a product independently. Keep unattended publication disabled until an independent gate demonstrably blocks changed or unverifiable policy.

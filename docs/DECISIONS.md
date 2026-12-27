@@ -25,3 +25,9 @@ The numbered release required every assignment to load software procedures. Name
 ## Proposed · Keep portable records at their source
 
 Git-backed Markdown lets the Owner inspect and move records without reconstructing a provider’s index. Product-specific facts stay aligned with code. A private shared store can hold reusable knowledge. Defer specialized services until repeated retrieval failures justify their cost and access requirements.
+
+## Accepted · Bring over the twelve skills as Markdown only
+
+The Owner requested the AgentOS skills without scripts. The [source set](https://github.com/dustinkerstein/AgentOS/tree/cddfbe1f070c55389244679720900728b3f4c87b4b8d4c4b67f556303f65a468/.agents/skills) supplied the names and task coverage. Keep one copy under the [Codex repository discovery path](../.agents/skills/). A client can install reviewed copies for use across projects.
+
+The audit uses available evidence and memory maintenance uses the destination’s authorized workflow. These procedures cannot enforce checks mechanically or publish unattended. No role files, fixed registry, scheduled workflows or custom publisher are required.
