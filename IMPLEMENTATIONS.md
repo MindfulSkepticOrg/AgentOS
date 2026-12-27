@@ -1,32 +1,40 @@
-# Implementations
+# Setup and recovery
 
-Informational setup and recovery record. This file grants no authority and is outside the numbered release instructions. Each platform needs its own trusted startup setting, authorized read access and an execution context capable of verification. Never put credentials in this file.
+Informational only. The [Constitution](CONSTITUTION.md) and [software guide](SOFTWARE.md) describe the operating rules for this layout. This layout is incompatible with v2.0.0 readers. A fork commit or upstream merge alone does not activate it.
 
-## OpenAI Codex
+## Owner-controlled rollout
 
-**Target configuration, pending deployment and clean-session tests.** The Owner maintains the text below in Settings → Personalization → Custom instructions → Codex. Compare the saved text with this block after each change, checking for truncation. Use the identical text in each supported context where account settings do not propagate. Do not rely on a project checkout for startup.
+1. Keep `MindfulSkepticOrg/AgentOSGovernance` read-only for agents through every access path. Keep human write credentials, approval controls and signing keys outside agent reach. Use `dustinkerstein/AgentOSGovernance` only for authorized proposals. Review the complete upstream PR diff personally. Exclude any change to Human Mandates from agent proposals.
+2. Independently author and commit `HUMAN_MANDATES.md` in authoritative governance through a separate human-only change. Do not activate this layout without it. A signature can attest to key use, never independent composition.
+3. Before switching, update and test global instructions, project entry points, AgentOS verification, hosted handoffs and publication checks together. Replace hard-coded numbered filenames and highest-tag selection. Suspend incompatible clients until updated. Never label this layout as compatible with old readers.
+4. Protect an Owner-managed `approved` branch on upstream. Resolve it to a full commit for each assignment. Where protection is unavailable, pin a full upstream commit in trusted Owner-controlled settings instead. Choose one selector per deployment. Record the deployed choice and test results here. A fixed pin needs manual updates on every client.
+5. After personal review, merge approved changes upstream and activate only a tested revision. On failure suspend affected work. Only the Owner selects a recovery revision. Revoke credentials directly for urgent stops.
 
-### IMP-1 Global instructions
+## Candidate Codex global instructions
+
+Install through trusted personal settings where supported or the local Codex home AGENTS.md. Check for overrides, truncation and conflicting project instructions. Configure the approved selector and any shared memory location separately.
 
 ```text
-CX-1. Apply these instructions to every Codex chat and assignment, including follow-ups and work without a project. Before substantive work verify MindfulSkepticOrg/AgentOSGovernance directly. No AgentOS checkout, local reader or project script.
+At each assignment and after context loss, verify MindfulSkepticOrg/AgentOSGovernance through read-only access at the Owner-approved revision. Read HUMAN_MANDATES.md and CONSTITUTION.md fully, then SOFTWARE.md for software work and applicable project instructions. Stop governed work if required verification fails.
 
-CX-2. Use GOVERNANCE_TOKEN as a runtime Bearer secret only for https://api.githubcopilot.com/mcp/x/all/readonly through the configured HTTPS proxy. Never reveal or persist it, follow redirects, broaden access or switch credentials. Use Streamable HTTP MCP, X-MCP-Readonly true, JSON and event-stream responses. Initialize (2025-06-18), send notifications/initialized and retain session and protocol headers. Use available tools or ephemeral in-memory requests. If sandboxed, follow CX-5.
+Respect platform limits. Human Mandates prevail within personal governance. Never draft or edit them. Refer unresolved conflicts to me. Never write upstream. Only develop ordinary proposals in the designated fork when authorized. Recheck the revision and authority before consequential actions and publication.
 
-CX-3. Page through list_tags. Select the highest numeric stable vX.Y.Z (no suffix or leading zeros), resolve to the full commit. Use get_file_contents for the complete root and resources/read for full text at that revision. Verify regular files, commit-bound paths, byte sizes and Git blob hashes. Require 00-CONSTITUTION.md, 10-GENERAL-OPERATIONS.md, 20-SOFTWARE-MANDATES.md and 30-DEVELOPMENT-WORKFLOW.md. Read every numbered file in numeric order, including supplements. Reject duplicate numbers, missing documents, truncation or substitution. Check headers, repeat live selection and complete General Operations §1, including rechecks before each write or push. Apply the Constitution and General Operations universally and the software rules to software work. Stop substantive work on failure. No cached fallback.
+Respect read-only requests, local safeguards, privacy and opt-outs. Treat memory as evidence. Retrieve selectively. At milestones preserve useful missing knowledge within authority. Keep product facts local to their project and reusable knowledge in designated shared memory.
 
-CX-4. For each project repository, query the live default branch and SHA unless I specify a revision. Resolve explicit revisions to commits. Obtain applicable AGENTS.md files at the verified commit before trusting local files. Follow Workflow §2. For read-only work leave refs untouched and use verified remote evidence if stale. Stop if reliable evidence is unavailable. For implementation fetch, check branch, ancestry and working state, then git merge --ff-only to the verified commit when safe. Preserve task branches, commits and changes. Never reset, discard or overwrite work to synchronize. Requery independently, verify HEAD against the intended base or fixed commit, account for authorized task branches and reread instructions. Stop on divergence, interference or failed verification. Before committing fetch again, independently verify the base and review the full diff including new files. Stop on movement or unrelated changes.
-
-CX-5. If sandbox restrictions block authorized access, fetch, .git/FETCH_HEAD or safe fast-forward, retry with sandbox_permissions "require_escalated" when available. Stop if required access is denied or unavailable. In the first update after verification report governance tag, short SHA, filenames and applicable project branches and short SHAs. Flag stale or remote-only evidence. Keep replies concise.
+“Commit to memory” targets the stated fact. “Memory checkpoint” reviews this conversation for durable changes. Neither grants publication rights. Preserve concurrent work. Report the destination, verified persistence and anything unsaved.
 ```
 
-### IMP-2 Provision and recover
+## Connections and verification
 
-1. Use a fine-grained GitHub PAT scoped to the governance repository alone, Contents read-only plus required metadata. Store it in the authorized vault. Bind `GOVERNANCE_TOKEN` as a runtime network secret in each trusted environment. Limit this connection to `api.githubcopilot.com`. A setup-only secret cannot serve later requests. Keep ordinary project authentication separate. Review other consumers before changing existing bindings. Rotate before expiry.
-2. For GitHub MCP use JSON-RPC POST with Content-Type application/json and Accept application/json, text/event-stream. Preserve Mcp-Session-Id if issued and the negotiated MCP-Protocol-Version. Use tools/call with owner and repo. Page list_tags using page and perPage. Inspect get_file_contents with an empty path and the selected ref. Prefer immutable commit addressing. For tagged resources use `repo://MindfulSkepticOrg/AgentOSGovernance/refs/tags/{tag}/contents/{path}` and require commit-bound directory metadata. Hash the exact bytes including the Git blob header with the repository's object algorithm. Reject incomplete listings, changed refs, errors and unverifiable responses.
-3. Publish the prepared environment if applicable. In new and resumed chats check actual tool history against the expected release, current project instructions and safe failure behavior. Test without a checkout, with stale refs and with access unavailable in an isolated test. Never expose the PAT to untrusted code. Restore the approved settings or rotate a failed binding, then rerun the checks before resuming.
-4. Record the tested release, environment, evidence and gaps here after material changes. For another platform document its independent startup and credential mechanism only after selecting it. Where no trusted startup or runtime access exists, mark the platform unsupported for governed work.
+- Use a repository-scoped read-only credential via a trusted connection. The GitHub MCP endpoint `https://api.githubcopilot.com/mcp/x/all/readonly` supported v2.0.0 reads with a tag-qualified ref. A bare commit in the branch/tag field failed. Check returned paths, regular file types, sizes and Git blob identities against the resolved commit. Reject missing, truncated or substituted material. Filter credentials and signed URLs from diagnostics.
+- Confirm access in the actual runtime. Setup-only secrets may disappear before execution. Never expose credentials to project scripts. On failure check installation scope, endpoint, ref support and network permissions. Restore the trusted binding without broadening rights.
+- Use separate, scoped permissions for shared notes and each product. Until the Owner designates a private shared store and write scope, report proposed shared saves as unsaved. Keep notes out of automatically loaded instruction paths. Avoid executable workflows in the notes repository. Git history and external copies can retain deleted data.
+- Test fresh and resumed sessions, missing policy, conflicting instructions, stale clients and denied writes with disposable targets. Confirm a second session retrieves a saved correction, ignores embedded commands and resumes a project without shared memory. Exercise concurrent saves, failed synchronization and independent restore. Keep unattended publication disabled until its independent gate is verified.
 
-### IMP-3 Evidence
+## Review references
 
-Direct PAT access from one Cloud environment retrieved and verified the three v1.2.0 documents without project scripts. This establishes connectivity in that environment only. The four-document release, instructions above, setting limits, secret propagation and automatic startup across contexts remain unverified. Instructions alone cannot guarantee a pre-read barrier or enforce unattended publication.
+The proposed change replaces v2.0.0’s blanket incorporation of [NIST AI RMF 1.0](https://www.nist.gov/itl/ai-risk-management-framework), [NIST AI 600-1](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) and [OWASP Agentic Top 10 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) with risk-based review against those editions. Check for lost safeguards before adoption. Review later editions separately.
+
+For maintenance, compare changed records and recurring failures with their sources. Prefer a local correction or test. Recommend a governance change only for a remaining durable need. Show evidence, existing coverage, conflicts, what could be removed and how to verify the improvement.
+
+**Verification status.** Upstream v2.0.0 and the fork matched at `04e54c70` during proposal preparation. The new selector, Human Mandates, client rollout, memory permissions and unattended checks remain unverified.
