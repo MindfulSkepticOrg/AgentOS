@@ -18,14 +18,14 @@ For an authorized remote-only edit, use immutable reads, construct the change ag
 
 ## Required project documentation
 
-Keep one authoritative source per topic. Keep universal procedures in governance and project-specific instructions local. The README is informational.
+Keep one authoritative source per topic. Keep universal procedures in governance and project-specific instructions local. Keep the README concise, accurate and understandable without prior project knowledge. It provides orientation only and establishes no requirements, implementation instructions or approval. Link to the records that define behavior and procedures.
 
 Every new software project requires root `AGENTS.md` and `README.md`. Use the following default structure. Combine or adapt supporting documents for project size, complexity or ecosystem conventions. Explain material deviations and link equivalent records from `AGENTS.md`. Avoid empty files and duplicated knowledge.
 
 | Location | Responsibility |
 |---|---|
 | `AGENTS.md` | Concise governance discovery, local safeguards, knowledge map, tracker and starting checks |
-| `README.md` | Human-readable purpose, capabilities and getting started |
+| `README.md` | Human-readable purpose, capabilities, organization and links for getting started |
 | `docs/PRODUCT.md` | Approved behavior, user journeys, requirements and acceptance criteria |
 | `docs/ARCHITECTURE.md` | Responsibilities, interfaces, data flows, constraints and implementation map |
 | `docs/DEVELOPMENT.md` | Setup, commands, verification, delivery and recovery |

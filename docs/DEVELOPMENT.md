@@ -1,6 +1,13 @@
-# Setup and recovery
+# Developing and validating AgentOS Governance
 
-Informational deployment record. The [Constitution](CONSTITUTION.md) and [software guide](SOFTWARE.md) govern once activated. This file grants no authority.
+Informational deployment record. The [Constitution](../CONSTITUTION.md) and [software guide](../SOFTWARE.md) govern once activated. This file grants no authority.
+
+## Review a change
+
+1. Identify the proposal branch, its base and any work already in progress. Consult [current state](CURRENT_STATE.md) and the relevant [decision](DECISIONS.md). Compare the requested outcome with the [acceptance criteria](PRODUCT.md#acceptance-criteria).
+2. Describe a concrete case where an agent should behave differently. Identify the existing protection, proposed change, evidence of success and failure response. Prefer revising the owning paragraph to repeating it in setup notes.
+3. Review the complete diff, including deleted provisions. For a restructure, account for each affected safeguard and flag any deliberate relaxation. Check links, heading anchors, examples, rendered tables and the exact copyable instructions. Verify the Human Mandates file is unchanged in agent-authored commits.
+4. Test affected cases below in disposable targets. Report the revision, checks, limitations and remaining decisions. Update the relevant project record with lasting changes. Keep temporary test outputs and private diagnostics out of the repository.
 
 ## Owner-controlled rollout
 
