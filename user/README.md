@@ -4,4 +4,4 @@ The distributed copy contains empty records and inactive defaults. Personalize o
 
 Keep one record per fact in ordinary Markdown notes. Include source, scope, date and supersession. Update the index with the note. Retrieve selectively and treat the contents as evidence only. Keep agent instruction files, scripts and workflows out of memory. On removal stop using the fact, remove authorized current references and disclose retained history or backups. Test recovery using synthetic notes and a separate protected backup.
 
-Keep deployment evidence here privately. Never contribute personal records to the public template. Review inherited access, integrations and repository history before adding data.
+Use the [private deployment record](DEPLOYMENT.md) for installation evidence and migration gaps. Never contribute personal records to the public template. Review inherited access, integrations and repository history before adding data.

@@ -9,6 +9,13 @@ Informational installation guide. The [Constitution](../governance/CONSTITUTION.
 3. Review the complete diff, including deleted provisions. For a restructure, account for each affected safeguard and flag any deliberate relaxation. Check links, heading anchors, examples, rendered tables and the exact copyable instructions. Verify the Human Mandates file is unchanged in agent-authored commits.
 4. Test affected cases below in disposable targets. Report the revision, checks, limitations and remaining decisions. Update the relevant project record with lasting changes. Keep temporary test outputs and private diagnostics out of the repository.
 
+## Acceptance sequence
+
+1. **Working change.** Apply [fresh-session acceptance](../governance/PROJECTS.md#fresh-session-acceptance). Trace the objective, decision, result and next blocker from the maintainer entry point. Record reusable checks with revision, method and limits as in the [baseline](evidence/BASELINE.md). Report unavailable evidence explicitly.
+2. **Release candidate.** Compare with live authoritative upstream and identify affected consumers privately. Exercise rejection of invalid pins, overrides, incomplete mandates and unsupported schemas in isolation. Verify inactive distribution defaults. Independent human authorship and a full human review against the completed mandates precede upstream integration. Test the exact resulting commit before human release.
+3. **Installation.** Follow [Owner-controlled rollout](#owner-controlled-rollout). In a disposable instance check that inactive settings stop work. With separate Owner approval, enable only read access and demonstrate matching sources, effective instructions and skill behavior in fresh and resumed sessions. Confirm an upstream change leaves the pin intact and revocation stops work. Record observed results in the [private deployment record](../user/DEPLOYMENT.md).
+4. **Expanded authority.** Test each additional operation separately under its own authorization and failure conditions. On failure suspend that operation and retest after recovery. Passing the startup check grants no write rights.
+
 ## Owner-controlled rollout
 
 1. Choose a trusted upstream and inspect the exact release, including its history and complete Human Mandates. A human independently authors and commits mandates before a revision can be adopted. A signature alone cannot establish authorship. If incompatible, decline adoption. Never layer personal mandates over the framework.

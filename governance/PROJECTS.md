@@ -18,3 +18,11 @@ Use existing records first. A small research project might need a single brief a
 Before work, verify the assignment, relevant instructions, access, current facts and unresolved decisions. Distinguish evidence, estimates and proposals from approved outcomes. At a meaningful change or foreseeable interruption, update affected records together within authority. Keep task progress in the tracker, routine history in version control and private details in the narrowest authorized location. Reconcile corrections at their source. Report unsaved work.
 
 Verify results proportionately. For research cite dated primary evidence and uncertainties. For plans check dates, dependencies, budget and constraints. Planning does not grant authority to book, spend, contact others or change live systems. Recheck authority and publication safeguards separately.
+
+## Fresh-session acceptance
+
+Before closing substantial work, use the project entry point and designated records to check whether a new authorized session could explain the change, why it matters, what was verified, what remains uncertain and what to do next without a chat transcript. Distinguish confirmed priorities from suggestions. Name dependencies, blockers and decisions that still require the Owner.
+
+For consequential choices retain the date and source, alternatives actually considered, reasons for rejecting them, trade-offs and any superseded choice. Identify proposals, accepted decisions and superseded guidance. If approval or timing is unknown, say so. Implementation alone cannot establish acceptance.
+
+Correct material gaps in the owning record within authority. Link existing evidence rather than copying it. If a save is blocked, report the missing context and its intended destination. A routine change already explained by its existing record needs no additional entry.

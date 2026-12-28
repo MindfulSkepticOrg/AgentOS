@@ -2,17 +2,23 @@
 
 ## Review baseline
 
-This tree is a proposal while the Human Mandates file is a template. Verify the requested revision and remote independently. A release becomes usable only with independently authored mandates and an explicit Owner pin.
+The working fork integrated the unified template at `e3265bd` on 2026-12-28. Its [verification record](evidence/BASELINE.md) covers source, documentation and offline behavior. Verify the live branch again on resumption. A merged fork change establishes neither upstream release nor personal adoption.
 
-## Open verification
+**Next milestone — a verified read-only installation.** The [Human Mandates](../governance/HUMAN_MANDATES.md) file is still a placeholder. This tree cannot be activated. Current authoritative upstream state and installation status remain unverified. Keep actual migration and client evidence [private](../user/DEPLOYMENT.md).
 
-- Validate the [template workflow](SYNC.md) on a disposable private installation with a public stable release and a complete approved pin. Offline tests use unrelated Git histories and simulated GitHub responses. They cannot establish live permissions, Code Owner enforcement or scheduled behavior.
+## Recommended order
 
-- Check [startup and recovery](DEVELOPMENT.md#owner-controlled-rollout) with a complete test revision, an unavailable pin, a newer upstream head and a revoked approval.
-- Confirm the reviewed skills load and behave correctly in fresh and resumed clients. Check effective instructions, nested overrides and competing skill copies.
-- Exercise the [disposable scenarios](DEVELOPMENT.md#disposable-acceptance-checks) before relying on recurring execution. Independent publication controls and scheduled identity must be proven per installation.
-- Verify configuration isolation, memory correction, contention, backup and restoration with synthetic notes. Retain actual deployment evidence privately.
+This is a dependency order for planning. It grants no permission to change settings, publish or activate anything. Use the designated tracker for assignments. Replace resolved gaps here with links to their evidence.
+
+1. **Establish the release candidate.** Verify live upstream access and compare its default and releases with the fork. Identify incompatible readers privately. Resolve [instruction integrity](#open-design-question) and exercise rejection of missing or templated policy now.
+2. **Qualify a revision.** Independent human authorship, full review against the completed mandates and human upstream approval precede release. Follow the [acceptance sequence](DEVELOPMENT.md#acceptance-sequence).
+3. **Prove read-only startup.** After explicit Owner selection, demonstrate the correct sources, schema, authority and effective skills in clean and resumed clients. Test stale checkouts, overrides and revoked access. Client discovery alone leaves behavior unverified.
+4. **Test continuity in isolation.** With separately authorized synthetic data, verify correction, contention, lost acknowledgements, denied writes, backup and restore. Resume one software and one non-software assignment without relying on a previous conversation.
+5. **Pilot recurring work.** After startup and continuity succeed, test one serialized read-only run, blocked-task switching, reply attribution and interruption using the [disposable checks](DEVELOPMENT.md#disposable-acceptance-checks). Keep questions as drafts.
+6. **Evaluate writes per operation.** Require independent checks for current authority, revocation, exclusive writers, publication and any mandatory usage limits. Keep each unproven operation disabled.
+
+**Optional parallel trial.** Once a public stable release exists, test [template checks](SYNC.md) on a disposable private copy. Verify hosted permissions, human review, bypass restrictions and recovery before enabling proposals. This trial need not delay ordinary read-only use.
 
 ## Open design question
 
-A proposed change to agent instructions may influence a fresh session before review. Evaluate protection of instruction files, overrides and discovery settings outside the writable checkout. An editable instruction cannot enforce its own integrity. No new editing authority follows from this question.
+The Owner deferred whether edits to the root agent guide should require separate approval on the working fork. See the [instruction integrity decision](DECISIONS.md#instruction-integrity). No new editing restriction or permission has been adopted. Test effective instruction loading before relying on a writable checkout.

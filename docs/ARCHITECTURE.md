@@ -21,7 +21,7 @@ For example, a device-specific test result stays with the product and its tested
 
 The same distribution creates independent private installations. Only [user/](../user/README.md) holds live personal records. Read governance, compatibility and skills from the installed upstream commit. [Template updates](SYNC.md) cannot adopt that commit. Trusted client settings bind its identity and protected configuration source. The Owner controls the governance pin, delegation and resource limits. Agents may maintain authorized factual notes under a separate memory path. Folder names alone provide no isolation. Without independent protection keep direct writes disabled.
 
-Keep personal setup, tool verification, deployment history and operating data there. Neither upstream nor a working fork needs a list of users, installations or monitored repositories. A project remains usable without unrelated shared memory. Missing mandatory configuration stops dependent work.
+Keep personal setup, tool verification, migration inventory and recovery evidence in the [private deployment record](../user/DEPLOYMENT.md). Keep reusable [framework evidence](evidence/BASELINE.md) independent of any installation. Neither upstream nor a working fork needs a list of users, installations or monitored repositories. A project remains usable without unrelated shared memory. Missing mandatory configuration stops dependent work.
 
 ## Recurring project work
 
