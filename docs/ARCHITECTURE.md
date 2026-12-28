@@ -4,7 +4,7 @@
 
 | Location | Contents | Typical reader |
 |---|---|---|
-| Governance root | [Human Mandates](../HUMAN_MANDATES.md), [Constitution](../CONSTITUTION.md), [software governance](../SOFTWARE.md) | Agents performing governed work |
+| Pinned governance | [Human Mandates](../governance/HUMAN_MANDATES.md), [Constitution](../governance/CONSTITUTION.md), [project governance](../governance/PROJECTS.md), [software governance](../governance/SOFTWARE.md) | Agents performing governed work |
 | Repository entry points and `docs/` | Orientation, design intent, decisions, setup, evidence and open questions | People and agents maintaining this project |
 | [Optional skills](../.agents/skills/) | One self-contained Markdown procedure per task. Skills have no independent authority. | Clients that discover or explicitly retrieve a selected skill |
 | Client settings | Installed discovery instructions and approved connections | One execution environment |
@@ -19,13 +19,13 @@ For example, a device-specific test result stays with the product and its tested
 
 ## Private instance
 
-One private repository can hold both operations and memory. Trusted client settings bind its identity and protected configuration source. The Owner controls the governance pin, delegation and resource limits. Agents may maintain authorized factual notes under a separate memory path. Folder names alone provide no isolation. Without independent protection keep direct writes disabled.
+The same distribution creates independent private installations. Only [user/](../user/README.md) holds live personal records. Read governance, compatibility and skills from the installed upstream commit. [Template updates](SYNC.md) cannot adopt that commit. Trusted client settings bind its identity and protected configuration source. The Owner controls the governance pin, delegation and resource limits. Agents may maintain authorized factual notes under a separate memory path. Folder names alone provide no isolation. Without independent protection keep direct writes disabled.
 
 Keep personal setup, tool verification, deployment history and operating data there. Neither upstream nor a working fork needs a list of users, installations or monitored repositories. A project remains usable without unrelated shared memory. Missing mandatory configuration stops dependent work.
 
 ## Recurring project work
 
-A project can be a software product, career investigation, trip or household responsibility. Keep enough context to identify the goal, constraints, decisions, evidence and next action. A small project can use one private record and a tracker. Software work adds [software safeguards](../SOFTWARE.md). Use a calendar for time-critical reminders.
+A project can be a software product, career investigation, trip or household responsibility. Keep enough context to identify the goal, constraints, decisions, evidence and next action. A small project can use one private record and a tracker. Software work adds [software safeguards](../governance/SOFTWARE.md). Use a calendar for time-critical reminders.
 
 The Owner can designate a private, versioned [standing delegation](DEVELOPMENT.md#recurring-work) outside governance. A replaceable scheduler starts a fresh session. The [recurring-work skill](../.agents/skills/recurring-work/SKILL.md) selects a bounded increment and returns progress to the owning records. No persistent coordinator or complete portfolio registry is required.
 

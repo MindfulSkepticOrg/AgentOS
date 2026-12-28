@@ -24,7 +24,7 @@ The numbered release required every assignment to load software procedures. Name
 
 ## Accepted · Separate distribution from adoption
 
-Keep the framework independent of individual deployments. Human Mandates stay at framework level. Owners select an immutable upstream revision and retain control of upgrades. A private instance can combine configuration and reusable memory provided note writers cannot change authority. A template is ineligible for activation.
+Keep the framework independent of individual deployments. Human Mandates stay at framework level. Owners select an immutable upstream revision and retain control of upgrades. A private instance can combine configuration and reusable memory provided note writers cannot change authority. A placeholder mandate file is ineligible for activation.
 
 ## Proposed · Keep portable records at their source
 
@@ -39,3 +39,11 @@ The audit uses available evidence and memory maintenance uses the destination’
 ## Proposed · Run bounded cycles under standing delegation
 
 Use one procedure for recurring project work with additional safeguards for software. Keep permissions in an Owner-controlled source and task state in existing trackers. This permits fresh sessions and provider changes without a permanent coordinator. A portfolio board improves visibility but may be unavailable to scheduled clients. Depend on it only for fields those clients can verify. Defer parallel writers and unattended publication until independent controls pass the [pilot checks](DEVELOPMENT.md#recurring-work).
+
+## Accepted · One distribution with two trusted sources
+
+The Owner selected a single template. Install a full upstream commit URL and a separate private instance URL outside agent control. This supersedes storing the effective governance pin in the instance. Bind skills and schema support to the same commit. Shared project requirements apply to the framework itself. Software retains its existing documentation defaults. Small personal projects can use one owning record.
+
+## Proposed · Limit template PRs to the portable guide
+
+A whole-tree merge can overwrite customization or introduce unexpected paths. Compare the guide against a locally accepted baseline and independently check the exact outgoing tree. Preserve private paths and require human review. Updates to the updater or governance stay manual. Hosted isolation and review enforcement require installation-specific evidence.

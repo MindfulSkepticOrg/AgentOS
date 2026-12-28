@@ -1,6 +1,6 @@
 # Developing and validating AgentOS Governance
 
-Informational installation guide. The [Constitution](../CONSTITUTION.md) and [software guide](../SOFTWARE.md) govern once activated. This file grants no authority.
+Informational installation guide. The [Constitution](../governance/CONSTITUTION.md) and [software guide](../governance/SOFTWARE.md) govern once activated. This file grants no authority.
 
 ## Review a change
 
@@ -12,9 +12,9 @@ Informational installation guide. The [Constitution](../CONSTITUTION.md) and [so
 ## Owner-controlled rollout
 
 1. Choose a trusted upstream and inspect the exact release, including its history and complete Human Mandates. A human independently authors and commits mandates before a revision can be adopted. A signature alone cannot establish authorship. If incompatible, decline adoption. Never layer personal mandates over the framework.
-2. Create a private instance with Owner-controlled `configuration/SETTINGS.md` (upstream identity, full commit ID, active status and memory rules), [delegations](#private-delegation-format) and a separate `memory/INDEX.md`. Keep the instance private. Bind the instance identity, protected configuration branch and upstream independently in trusted client settings. Grant governance reads only. Deny agents control of settings, credentials, instruction discovery and approval paths. If controls are unavailable keep the instance read-only to agents.
+2. Use the template to create an independent private repository with Owner-controlled [settings](../user/configuration/SETTINGS.md) (schema, activation and memory rules), [delegations](#private-delegation-format) and a separate [memory index](../user/memory/INDEX.md). Keep the instance private. Protect the private default branch and control branch changes. Bind the instance URL and full upstream commit URL independently in trusted client settings. Grant governance reads only. Deny agents control of settings, credentials, instruction discovery and approval paths. If controls are unavailable keep the instance read-only to agents.
 3. Install the [Codex global instructions](../clients/CODEX.md) from the approved revision. Validate actual loading and available length in every client. Keep project authentication separate. Test startup in isolation before activating. Retire incompatible numbered-file and highest-tag readers together. A prompt cannot enforce permissions.
-4. For upgrades or rollback the Owner reviews the entire difference and compatibility, pauses recurring work, tests the exact target and explicitly changes the protected pin. Refresh installed skills and verify fresh and resumed sessions before restarting. An upstream branch move alone changes nothing. Revoke access directly for urgent stops.
+4. For upgrades or rollback the Owner reviews the entire difference and compatibility, pauses recurring work, tests the exact target and explicitly changes the installed governance URL in each client. Refresh installed skills and verify fresh and resumed sessions before restarting. An upstream branch move alone changes nothing. Revoke access directly for urgent stops.
 
 ## Cloud access and recovery
 
@@ -36,7 +36,7 @@ Each [skill](../.agents/skills/) consists of one Markdown file with a name, a se
 
 ### Discovery and updates
 
-- [Codex](https://developers.openai.com/codex/skills) can discover `.agents/skills/<name>/SKILL.md` inside a trusted checkout. Reading governance remotely does not install skills in other projects.
+- [Codex](https://developers.openai.com/codex/skills) can discover `.agents/skills/<name>/SKILL.md` inside a trusted checkout of the pinned upstream. Avoid automatic discovery from a private copy. Reading governance remotely does not install skills in other projects.
 - For a supported local client, copy the desired folders from a reviewed revision into `~/.agents/skills/` using a file manager. For example, the resulting path should be `~/.agents/skills/code-review/SKILL.md`. Compare any existing same-name skill before replacing it. Avoid competing copies. Keep the source revision with the deployment record and review updates before replacing installed copies.
 - Start a fresh session and check the available skills and their sources. In Codex CLI try `/skills` and request `$project-brief` on a supplied example. Confirm that it returns a brief without changing records. For removal, remove only the installed copy and recheck discovery.
 - In a client without local discovery, request an individual file by name from the trusted, reviewed revision when accessible. Use its procedure for that assignment only. Never assume another client or Cloud environment inherited a local installation.
@@ -46,7 +46,7 @@ Each [skill](../.agents/skills/) consists of one Markdown file with a name, a se
 
 ### Private delegation format
 
-The Owner can keep a private `configuration/DELEGATIONS.md` outside this repository. Give agents read-only access and bind its identity, location and live revision lookup in trusted settings. Use one heading per stable delegation ID with the following fields. This format grants no authority by itself.
+Use [delegations](../user/configuration/DELEGATIONS.md) only in the private instance. Give agents read-only access and bind its identity, location and live revision lookup in trusted settings. Use one heading per stable delegation ID with the following fields. This format grants no authority by itself.
 
 | Field | What the Owner supplies |
 |---|---|
@@ -88,3 +88,7 @@ Test clean and resumed sessions, missing or templated policy, stale checkouts, c
 Use separate scoped access for shared notes and products. Without a designated private destination and authorized write scope, report proposed saves as unsaved. Keep notes outside instruction discovery and executable workflows. Back up independently. Removing current text cannot erase existing clones or history.
 
 Periodically review recurring errors and changed records against their sources. Prefer local corrections and regression tests. Propose only necessary governance changes with evidence, conflicts, alternatives and acceptance checks. Never automate adoption.
+
+## Template verification
+
+Run `python3 -I -B -m unittest discover -s .github/template-sync -v` from the root. See [template updates](SYNC.md) for release preparation, credentials, verification and recovery. Before a release confirm inactive settings, an empty index and tracker list, valid relative links and byte-identical Human Mandates in all agent changes. Check the full outgoing history for private material. Test startup with a supported schema, a newer unsupported schema and a private skill override. Pause incompatible clients pending explicit migration.

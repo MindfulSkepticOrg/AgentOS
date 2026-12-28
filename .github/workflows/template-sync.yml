@@ -1,0 +1,52 @@
+name: Template updates
+on:
+  schedule:
+    - cron: '23 9 * * 2'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: template-sync
+  cancel-in-progress: false
+env:
+  SYNC_ENABLED: ${{ vars.AGENTOS_TEMPLATE_SYNC_ENABLED }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+jobs:
+  check:
+    if: >-
+      github.event.repository.private &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.AGENTOS_TEMPLATE_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      available: ${{ steps.scan.outputs.available }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/template-sync/sync.py
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/template-sync/sync.py check
+  propose:
+    needs: check
+    if: needs.check.outputs.available == 'true' && vars.AGENTOS_TEMPLATE_SYNC_PIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/template-sync/sync.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_PIN: ${{ vars.AGENTOS_TEMPLATE_SYNC_PIN }}
+        run: python3 -I .github/template-sync/sync.py publish

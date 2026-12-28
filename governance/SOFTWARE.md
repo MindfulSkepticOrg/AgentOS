@@ -1,6 +1,6 @@
 # Software governance
 
-Apply the [Constitution](CONSTITUTION.md) and these rules to software work, including software that operates this system. Use only relevant stages. Direct, coordinated, delegated and automated work share the same safeguards.
+Apply the [Constitution](CONSTITUTION.md), [project governance](PROJECTS.md) and these rules to software work, including software that operates this system. Use only relevant stages. Direct, coordinated, delegated and automated work share the same safeguards.
 
 ## Start from verified evidence
 
@@ -18,7 +18,7 @@ For an authorized remote-only edit, use immutable reads, construct the change ag
 
 ## Required project documentation
 
-Keep one authoritative source per topic. Keep universal procedures in governance and project-specific instructions local. Keep the README concise, accurate and understandable without prior project knowledge. It provides orientation only and establishes no requirements, implementation instructions or approval. Link to the records that define behavior and procedures.
+Keep the README concise, accurate and understandable without prior project knowledge. It provides orientation only and establishes no requirements, implementation instructions or approval. Link to the records that define behavior and procedures.
 
 Every new software project requires root `AGENTS.md` and `README.md`. Use the following default structure. Combine or adapt supporting documents for project size, complexity or ecosystem conventions. Explain material deviations and link equivalent records from `AGENTS.md`. Avoid empty files and duplicated knowledge.
 

@@ -6,6 +6,8 @@ This tree is a proposal while the Human Mandates file is a template. Verify the 
 
 ## Open verification
 
+- Validate the [template workflow](SYNC.md) on a disposable private installation with a public stable release and a complete approved pin. Offline tests use unrelated Git histories and simulated GitHub responses. They cannot establish live permissions, Code Owner enforcement or scheduled behavior.
+
 - Check [startup and recovery](DEVELOPMENT.md#owner-controlled-rollout) with a complete test revision, an unavailable pin, a newer upstream head and a revoked approval.
 - Confirm the reviewed skills load and behave correctly in fresh and resumed clients. Check effective instructions, nested overrides and competing skill copies.
 - Exercise the [disposable scenarios](DEVELOPMENT.md#disposable-acceptance-checks) before relying on recurring execution. Independent publication controls and scheduled identity must be proven per installation.
