@@ -13,7 +13,7 @@
 
 ## How a session finds context
 
-The [Codex startup block](DEVELOPMENT.md#candidate-codex-global-instructions) identifies the remote source independently of a project checkout. The client verifies the approved upstream commit and retrieves the applicable files. Updates wait for explicit adoption. Human Mandates exist only at that revision. A software assignment also needs the target project’s verified instructions and relevant evidence. Its local documentation supports resumption without a coordinator.
+The [Codex startup block](../clients/CODEX.md) identifies the remote source independently of a project checkout. The client verifies the approved upstream commit and retrieves the applicable files. Updates wait for explicit adoption. Human Mandates exist only at that revision. A software assignment also needs the target project’s verified instructions and relevant evidence. Its local documentation supports resumption without a coordinator.
 
 For example, a device-specific test result stays with the product and its tested revision. A transferable lesson may be recorded separately if authorized and safe to share. A cross-project dependency can link to the owning interface without mirroring its specification.
 
