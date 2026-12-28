@@ -19,6 +19,8 @@ AgentOS Governance helps one person direct AI work across independent conversati
 | A user corrects a durable fact | A later session can find the correction at its source. A failed save is reported accurately. |
 | The user switches providers | The user can inspect and recover the underlying rules, knowledge and history independently. |
 | The Owner reviews a revision | The diff and supporting evidence show changed behavior, lost protections and unresolved decisions. |
+| Upstream publishes a newer version | Continue with the approved commit. A missing or revoked pin stops governed work. |
+| An instance has no monitored repositories | Query no trackers, even if a connected board contains eligible labels. |
 | A recurring assignment needs an Owner decision | Ask once, advance independent work and resume after a verified in-scope reply without replaying effects. |
 | A non-software project resumes in a fresh session | Recover its objective, constraints and next action without requiring a software repository layout. |
 | Authority changes during a run | Stop affected work and independently prevent unauthorized publication. |

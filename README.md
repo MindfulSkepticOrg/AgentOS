@@ -4,6 +4,10 @@ AgentOS Governance is a personal framework for directing AI agents across conver
 
 The root contains [Human Mandates](HUMAN_MANDATES.md), the [Constitution](CONSTITUTION.md) and [software governance](SOFTWARE.md). The [agent guide](AGENTS.md) helps maintainers navigate this repository.
 
+## Using the framework
+
+Each installation selects a full upstream commit with completed Human Mandates. Personal configuration, memory and deployment records live in a separate private repository. A working fork is for framework development. See [installation and adoption](docs/DEVELOPMENT.md#owner-controlled-rollout) and the [private instance model](docs/ARCHITECTURE.md#private-instance).
+
 ## Getting started
 
 - [Project goals and acceptance criteria](docs/PRODUCT.md) explain what success looks like.
