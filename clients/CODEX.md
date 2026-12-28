@@ -30,6 +30,7 @@ For each target project independently query the live default branch and commit. 
 Read-only checkout reviews require the fetch and safe fast-forward above. Reviews permit no edits, commits or publication. Explicit remote-only inspection requires verified immutable reads and untouched local refs and files. Never bypass failed sync.
 
 Authorization and publication
+Use a dedicated task branch and reviewed PR for project changes, including governance framework development. Authorization to merge includes the required PR workflow. Never bypass review by updating the default branch directly.
 Before effects recheck approval, pin, delegation and target. Honor revocation. Before committing fetch and independently verify the base again and review the full change including new files. Require independent gates for unattended publication.
 
 Memory
