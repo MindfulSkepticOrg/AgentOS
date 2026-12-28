@@ -12,7 +12,8 @@ Each installation selects a full upstream commit with completed Human Mandates. 
 
 - [Project goals and acceptance criteria](docs/PRODUCT.md) explain what success looks like.
 - [Architecture](docs/ARCHITECTURE.md) shows how the repositories and AI clients fit together.
-- [Development and setup](docs/DEVELOPMENT.md) includes the candidate Codex instructions.
+- [Codex global instructions](clients/CODEX.md) provide the copyable startup block.
+- [Development and setup](docs/DEVELOPMENT.md) covers rollout and recovery.
 - [Optional skills](docs/DEVELOPMENT.md#optional-skills) cover planning, reviews, project coordination and memory maintenance.
 - [Recurring work](docs/DEVELOPMENT.md#recurring-work) explains standing delegation and pilot checks.
 - [Current state](docs/CURRENT_STATE.md) and [decisions](docs/DECISIONS.md) explain what remains open and why the design evolved.
