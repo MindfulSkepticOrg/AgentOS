@@ -13,9 +13,15 @@
 
 ## How a session finds context
 
-The [Codex startup block](DEVELOPMENT.md#candidate-codex-global-instructions) identifies the remote source independently of a project checkout. The client resolves a revision and retrieves the applicable files. A software assignment also needs the target project’s verified instructions and relevant evidence. Its local documentation supports resumption without a coordinator.
+The [Codex startup block](DEVELOPMENT.md#candidate-codex-global-instructions) identifies the remote source independently of a project checkout. The client verifies the approved upstream commit and retrieves the applicable files. Updates wait for explicit adoption. Human Mandates exist only at that revision. A software assignment also needs the target project’s verified instructions and relevant evidence. Its local documentation supports resumption without a coordinator.
 
 For example, a device-specific test result stays with the product and its tested revision. A transferable lesson may be recorded separately if authorized and safe to share. A cross-project dependency can link to the owning interface without mirroring its specification.
+
+## Private instance
+
+One private repository can hold both operations and memory. Trusted client settings bind its identity and protected configuration source. The Owner controls the governance pin, delegation and resource limits. Agents may maintain authorized factual notes under a separate memory path. Folder names alone provide no isolation. Without independent protection keep direct writes disabled.
+
+Keep personal setup, tool verification, deployment history and operating data there. Neither upstream nor a working fork needs a list of users, installations or monitored repositories. A project remains usable without unrelated shared memory. Missing mandatory configuration stops dependent work.
 
 ## Recurring project work
 
@@ -27,4 +33,4 @@ Keep tasks and questions in the designated project tracker. One private GitHub P
 
 ## Portability
 
-Git preserves committed records and history. Provider recall, search rankings and derived indexes are replaceable. They cannot reconstruct omissions from the original records. Credentials and access controls belong to the deployment environment. [Setup and recovery](DEVELOPMENT.md#cloud-access-and-recovery) describes the tested connection and its limits.
+Git preserves committed records and history. Provider recall, search rankings and derived indexes are replaceable. They cannot reconstruct omissions from the original records. Credentials and access controls belong to the deployment environment. [Setup and recovery](DEVELOPMENT.md#cloud-access-and-recovery) describes verification and recovery.
