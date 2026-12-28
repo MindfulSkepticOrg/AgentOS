@@ -31,3 +31,7 @@ Git-backed Markdown lets the Owner inspect and move records without reconstructi
 The Owner requested the AgentOS skills without scripts. The [source set](https://github.com/dustinkerstein/AgentOS/tree/cddfbe1f070c55389244679720900728b3f4c87b4b8d4c4b67f556303f65a468/.agents/skills) supplied the names and task coverage. Keep one copy under the [Codex repository discovery path](../.agents/skills/). A client can install reviewed copies for use across projects.
 
 The audit uses available evidence and memory maintenance uses the destination’s authorized workflow. These procedures cannot enforce checks mechanically or publish unattended. No role files, fixed registry, scheduled workflows or custom publisher are required.
+
+## Proposed · Run bounded cycles under standing delegation
+
+Use one procedure for recurring project work with additional safeguards for software. Keep permissions in an Owner-controlled source and task state in existing trackers. This permits fresh sessions and provider changes without a permanent coordinator. A portfolio board improves visibility but may be unavailable to scheduled clients. Depend on it only for fields those clients can verify. Defer parallel writers and unattended publication until independent controls pass the [pilot checks](DEVELOPMENT.md#recurring-work).
