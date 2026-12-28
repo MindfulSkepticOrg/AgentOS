@@ -8,7 +8,7 @@
 | Repository entry points and `docs/` | Orientation, design intent, decisions, setup, evidence and open questions | People and agents maintaining this project |
 | [Optional skills](../.agents/skills/) | One self-contained Markdown procedure per task. Skills have no independent authority. | Clients that discover or explicitly retrieve a selected skill |
 | Client settings | Installed discovery instructions and approved connections | One execution environment |
-| Product repositories | Local instructions, intended behavior, implementation, tests, decisions and risks | Agents working on that product |
+| Project records | Objectives, constraints, evidence, decisions and risks, plus implementation and tests where applicable | Agents working on that product |
 | Designated shared memory | Authorized reusable knowledge and preferences | Sessions with a relevant question and access |
 
 ## How a session finds context
@@ -16,6 +16,14 @@
 The [Codex startup block](DEVELOPMENT.md#candidate-codex-global-instructions) identifies the remote source independently of a project checkout. The client resolves a revision and retrieves the applicable files. A software assignment also needs the target project’s verified instructions and relevant evidence. Its local documentation supports resumption without a coordinator.
 
 For example, a device-specific test result stays with the product and its tested revision. A transferable lesson may be recorded separately if authorized and safe to share. A cross-project dependency can link to the owning interface without mirroring its specification.
+
+## Recurring project work
+
+A project can be a software product, career investigation, trip or household responsibility. Keep enough context to identify the goal, constraints, decisions, evidence and next action. A small project can use one private record and a tracker. Software work adds [software safeguards](../SOFTWARE.md). Use a calendar for time-critical reminders.
+
+The Owner can designate a private, versioned [standing delegation](DEVELOPMENT.md#recurring-work) outside governance. A replaceable scheduler starts a fresh session. The [recurring-work skill](../.agents/skills/recurring-work/SKILL.md) selects a bounded increment and returns progress to the owning records. No persistent coordinator or complete portfolio registry is required.
+
+Keep tasks and questions in the designated project tracker. One private GitHub Project can aggregate repository issues for filtering and ranking. Give each field one source. For example, use issue labels for eligibility, pause and pending decisions, issue closure for completion and a board field for portfolio rank. Avoid duplicating status. Keep sensitive details out of shared views and notifications.
 
 ## Portability
 
