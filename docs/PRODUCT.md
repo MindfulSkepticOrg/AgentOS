@@ -16,6 +16,7 @@ AgentOS Governance helps one person direct AI work across independent conversati
 | A fresh session starts a general assignment | It identifies the governing revision and applicable texts without loading development history or unrelated product records. |
 | A software session resumes with a stale checkout | It detects the discrepancy, protects existing work and verifies the intended revision before relying on it. |
 | A required source is missing or a check fails | The agent identifies the affected work, stops that stage and reports the gap. |
+| A fresh maintainer resumes substantial work | From the entry point, trace a decision to its rationale, tested revision, limits and next dependency without private chat history. |
 | A user corrects a durable fact | A later session can find the correction at its source. A failed save is reported accurately. |
 | The user switches providers | The user can inspect and recover the underlying rules, knowledge and history independently. |
 | The Owner reviews a revision | The diff and supporting evidence show changed behavior, lost protections and unresolved decisions. |

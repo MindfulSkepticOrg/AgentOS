@@ -1,6 +1,6 @@
 ---
 name: repo-audit
-description: Check repository or environment health, instruction discovery, documentation structure, permissions and automation. Use for operational audits.
+description: Check repository or environment health, instruction discovery, documentation, fresh-session continuity, permissions and automation. Use for operational audits.
 ---
 
 Read only. Work from authorized repository views, file contents and existing results. Do not change files or refs, execute project code, trigger jobs, probe writes or save notes. Redact credentials and private evidence.
@@ -19,5 +19,13 @@ Return a compact table of check, result, evidence and next action. Use PASS, FAI
 Inspect the file inventory, project entry points, local links and referenced headings. Follow links through the repository view. Check whether the human overview matches current behavior and whether each relevant responsibility has a discoverable owner. Allow justified consolidation. Describe omissions if only a sample was checked.
 
 Trace one task from instruction discovery through evidence selection, access, review, publication and recovery. Examine applicable roles, memory, skills and automation for contradictions, duplicate writers, stale assumptions and missing safeguards.
+
+### Fresh-session continuity
+
+Starting at the documented entry point, reconstruct one substantial change using durable sources alone. Identify the objective, decision and rationale, alternatives and supersession where relevant, verified results and limits, open dependencies and next action. Cite the record for each conclusion. Flag inferred priorities, conflicting records and facts recoverable only by searching old history.
+
+Separate acceptance, implementation, verification, release and actual deployment or adoption. Mark unavailable private state UNVERIFIED. Respect intentional privacy boundaries. Check whether an authorized operator can discover where to look without requesting private data for a public audit. Distinguish this walkthrough from a demonstrated test in an independent session.
+
+### Findings
 
 Report supported findings with file locations or check results. Rank up to five by impact, change risk and ongoing cost. Give a minimal correction and verification step for each. If ratings are useful, score value and change risk separately from 1 to 5 and explain the scores. Distinguish observed failures from untested concerns.

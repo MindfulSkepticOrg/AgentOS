@@ -43,6 +43,10 @@ Use the designated tracker for tasks and Git for routine history. Check existing
 
 Keep the human overview accurate. Keep changed specifications, implementation, tests and operating guidance together. Date consequential decisions and retain rationale, sources, consequences, superseded choices and unique evidence. Replace resolved active notes. Avoid parallel handoffs and session logs. Shared memory authority grants no product publication rights.
 
+Apply [fresh-session acceptance](PROJECTS.md#fresh-session-acceptance) before reporting substantial work complete. Make material verification discoverable from the relevant requirement, decision or work item. Identify the tested revision, environment, method, result, limits and next check. Preserve unique evidence before retiring a record or losing temporary logs. Use a durable summary or a focused evidence file when warranted.
+
+Separate implementation in source, verification under stated conditions, publication of a release, deployment to a target and adoption by an installation. Claim each only with supporting evidence. Keep private deployment details in authorized private records.
+
 ## Plan and implement
 
 Read relevant specifications, acceptance checks, decisions, open risks and implementation maps. Trace the affected journey from acceptance criteria through consumers, producers, storage, interfaces and tests. Check equivalent behavior across supported platforms by default. Include failure, interruption, retry, recovery, accessibility and user-facing feedback. Compare triggers, wording, actions, progress and recovery. Check current platform guidance and explain exclusions. A screenshot alone does not limit scope.
