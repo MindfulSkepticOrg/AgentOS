@@ -15,7 +15,7 @@ class BootstrapTests(unittest.TestCase):
         self.block = blocks[0]
 
     def test_sources_and_entry_point(self):
-        self.assertEqual(self.block.splitlines()[:2], [
+        self.assertEqual(re.findall(r"^- (.+: <[^>]+>)$", self.block, re.M), [
             "Governance: <PINNED_UPSTREAM_URL>",
             "Instance: <PRIVATE_REPOSITORY_URL>",
         ])
@@ -27,6 +27,25 @@ class BootstrapTests(unittest.TestCase):
         heading = "Establish governing evidence"
         self.assertIn(heading, self.block)
         self.assertIn("## " + heading, constitution.splitlines())
+
+    def test_startup_and_failure_boundaries(self):
+        sections = re.split(r"^## (.+)$", self.block, flags=re.M)
+        self.assertEqual(sections[1::2], [
+            "Trusted sources", "Repository roles", "Required startup procedure",
+            "Applying governance", "Verification failure",
+        ])
+        _, roles, startup, apply, failure = sections[2::2]
+        self.assertIn("Only the Owner", roles)
+        self.assertIn("after context loss", startup)
+        steps = re.findall(r"^([0-9]+)\. (.+)$", startup, re.M)
+        self.assertEqual([n for n, _ in steps], list("12345"))
+        for (_, text), marker in zip(steps, [
+            "read-only", "Git blob ID", "in full", "Verify Instance", "SOFTWARE.md",
+        ]):
+            self.assertIn(marker, text)
+        self.assertIn("Before each operation", apply)
+        self.assertIn("Recheck compliance", apply)
+        self.assertIn("authorized diagnosis and reporting", failure)
 
     def test_operations_stay_in_governance(self):
         for name, markers in {
