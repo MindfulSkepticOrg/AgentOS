@@ -22,13 +22,16 @@ class AuthenticationTests(unittest.TestCase):
         for mode in ("check", "publish"):
             for secret in ("", "read-only"):
                 with self.subTest(mode=mode, secret=secret), patch.dict(
-                    os.environ, dict(env, AGENTOS_UPSTREAM_TOKEN=secret), clear=True
+                    os.environ, dict(env, AGENTOS_UPSTREAM_TOKEN=secret,
+                                     AGENTOS_TEMPLATE_SYNC_SCOPE="framework",
+                                     AGENTOS_WORKFLOW_WRITER="writer"), clear=True
                 ), patch.object(sync.sys, "argv", ["sync.py", mode]), patch.object(
                     sync, "run", return_value=False
                 ) as run:
                     sync.main()
                     local, upstream = run.call_args.args[:2]
-                    self.assertEqual(local.headers["Authorization"], "Bearer local")
+                    expected = "Bearer writer" if mode == "publish" else "Bearer local"
+                    self.assertEqual(local.headers["Authorization"], expected)
                     self.assertEqual(upstream.root, "https://api.github.com/repos/" + sync.SOURCE)
                     self.assertEqual(upstream.headers.get("Authorization"),
                                      "Bearer read-only" if secret else None)
@@ -66,7 +69,6 @@ class GitAPI:
         self.git("commit", "-qm", "initial")
         self.sha = self.git("rev-parse", "HEAD").decode().strip()
         self.private = True
-        self.protected = True
         self.writes = []
         self.reads = []
         self.prs = []
@@ -100,9 +102,6 @@ class GitAPI:
             raw = self.git("cat-file", "blob", last)
             self.reads.append(raw)
             return dict(sha=last, encoding="base64", content=base64.b64encode(raw).decode())
-        if path.startswith("/rules/branches/"):
-            return [dict(type="pull_request", parameters=dict(required_approving_review_count=1,
-                         require_code_owner_review=True, dismiss_stale_reviews_on_push=True))] if self.protected else []
         if path.startswith("/pulls?"):
             return self.prs
         if path == "/git/blobs":
@@ -142,27 +141,27 @@ class SyncTests(unittest.TestCase):
         settings = b"""| Setting | Value |
 |---|---|
 | Schema | 1 |
-| Activation | active |
+| Activation | inactive |
 | Direct memory publication | disabled |
 | Unattended agent publication | disabled |
-| Template proposals | enabled |
+| Template proposals | disabled |
 """
         old = repo({"docs/TEMPLATE.md": b"old", "obsolete.txt": b"remove me"})
         tracked = sync.snapshot(sync.tree(old, old.sha)[1])
-        self.local = repo({sync.SETTINGS: settings, sync.BASELINE: sync.manifest("v0.0.0", tracked),
+        self.local = repo({"user/configuration/SETTINGS.md": settings, sync.BASELINE: sync.manifest("v0.0.0", tracked),
                            "docs/TEMPLATE.md": b"old", "obsolete.txt": b"remove me",
-                           ".github/CODEOWNERS": b"* @owner", "local.txt": b"keep",
+                           "local.txt": b"keep",
                            "user/DEPLOYMENT.md": b"local evidence", "user/memory/private.md": b"private data"})
-        files = {"governance/" + name: b"- synthetic fixture" for name in sync.GOVERNING}
-        files.update({"docs/TEMPLATE.md": b"new", "governance/compatibility.json": b'{"supported_configuration_schemas":[1]}',
-                      "user/memory/private.md": b"upstream", "user/future.txt": b"upstream",
-                      "user/DEPLOYMENT.md": b"upstream", sync.SETTINGS: b"upstream",
-                      ".github/CODEOWNERS": b"* @other", "future/data.bin": b"\0\xff",
-                      ".agents/skills/new/SKILL.md": b"new skill", sync.BASELINE: b"ignored"})
+        files = {"governance/CONSTITUTION.md": b"fixture",
+                 "docs/TEMPLATE.md": b"new", "future/data.bin": b"\0\xff",
+                 "user/memory/private.md": b"upstream", "user/future.txt": b"upstream",
+                 "user/DEPLOYMENT.md": b"upstream", "user/configuration/SETTINGS.md": b"upstream",
+                 ".github/CODEOWNERS": b"* @other", ".agents/skills/new/SKILL.md": b"new skill",
+                 sync.BASELINE: b"ignored"}
         self.public = repo(files)
 
     def execute(self, publish=True):
-        return sync.run(self.local, self.public, REPO, self.local.sha, publish, self.public.sha)
+        return sync.run(self.local, self.public, REPO, self.local.sha, publish)
 
     def test_independent_histories_and_review(self):
         self.assertTrue(self.execute(False))
@@ -236,7 +235,7 @@ class SyncTests(unittest.TestCase):
             self.local.sha = self.local.branch
             self.assertFalse(self.execute(False))
 
-    def test_workflow_requires_exact_approval_and_writer(self):
+    def test_workflow_and_framework_share_one_proposal(self):
         workflow = Path(self.public.folder, ".github/workflows/new.yml")
         workflow.parent.mkdir(parents=True)
         workflow.write_text("name: new")
@@ -244,13 +243,12 @@ class SyncTests(unittest.TestCase):
         self.public.git("commit", "-qm", "add workflow")
         self.public.sha = self.public.git("rev-parse", "HEAD").decode().strip()
         self.assertTrue(self.execute(False))
-        for writer, source in [(None, self.public.sha), (self.local, "a" * 40)]:
-            with self.assertRaises(sync.Stop):
-                sync.run(self.local, self.public, REPO, self.local.sha, True,
-                         self.public.sha, writer, source)
         self.assertFalse(self.local.writes)
-        self.assertTrue(sync.run(self.local, self.public, REPO, self.local.sha, True,
-                                 self.public.sha, self.local, self.public.sha))
+        self.assertTrue(self.execute())
+        self.assertEqual(len(self.local.prs), 1)
+        proposed = sync.tree(self.local, self.local.branch)[1]
+        self.assertIn(".github/workflows/new.yml", proposed)
+        self.assertIn("future/data.bin", proposed)
 
     def test_reject_unsafe_data(self):
         for path in ["user/memory/private.md", "USER/new", "../file", ".git/config",
@@ -267,7 +265,7 @@ class SyncTests(unittest.TestCase):
             sync.parse('{"release":1,"release":2}')
 
     def test_fail_closed(self):
-        for key, value in (("protected", False), ("private", False), ("change", True), ("inject", True)):
+        for key, value in (("private", False), ("change", True), ("inject", True)):
             with self.subTest(key=key), patch.object(self.local, key, value):
                 with self.assertRaises(sync.Stop):
                     self.execute()
@@ -277,25 +275,32 @@ class SyncTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             sync.main()
 
-    def test_incompatible_or_unapproved_pin(self):
-        for content in (b'{"supported_configuration_schemas":[2]}', b"Template only"):
-            original = sync.read
-            def invalid(api, entries, path):
-                if path.endswith("compatibility.json" if content.startswith(b"{") else "HUMAN_MANDATES.md"):
-                    return content
-                return original(api, entries, path)
-            with patch.object(sync, "read", invalid), self.assertRaises(sync.Stop):
-                self.execute()
-            self.assertFalse(self.local.writes)
+    def test_inactive_installation_through_cli(self):
+        env = {"SYNC_ENABLED": "true", "GITHUB_REPOSITORY": REPO, "GH_TOKEN": "local",
+               "GITHUB_EVENT_NAME": "schedule", "GITHUB_REF": "refs/heads/main",
+               "DEFAULT_BRANCH": "main", "GITHUB_SHA": self.local.sha,
+               "GITHUB_OUTPUT": str(Path(self.local.folder, "outputs"))}
+        with patch.dict(os.environ, env, clear=True), patch.object(
+            sync, "API", side_effect=[self.public, self.local, self.public, self.local]
+        ):
+            with patch.object(sync.sys, "argv", ["sync.py", "check"]):
+                sync.main()
+                self.assertEqual(Path(env["GITHUB_OUTPUT"]).read_text(), "available=true\n")
+                self.assertFalse(self.local.writes)
+            with patch.object(sync.sys, "argv", ["sync.py", "publish"]):
+                for scope in ("", "other"):
+                    os.environ["AGENTOS_TEMPLATE_SYNC_SCOPE"] = scope
+                    with self.assertRaises(sync.Stop):
+                        sync.main()
+                self.assertFalse(self.local.writes)
+                os.environ["AGENTOS_TEMPLATE_SYNC_SCOPE"] = "framework"
+                sync.main()
+        self.assertEqual(len(self.local.prs), 1)
+        self.assertEqual(self.local.sha, self.local.git("rev-parse", "HEAD").decode().strip())
+        self.assertFalse(any(b"Activation" in data for data in self.local.reads))
+        self.assertNotIn(".github/CODEOWNERS", sync.tree(self.local, self.local.branch)[1])
 
-    def test_revocation_and_invalid_baseline(self):
-        old = sync.read
-        def revoked(api, entries, path):
-            data = old(api, entries, path)
-            return data.replace(b"enabled", b"disabled") if path == sync.SETTINGS else data
-        with patch.object(sync, "read", revoked), self.assertRaises(sync.Stop):
-            self.execute()
-        self.assertFalse(self.local.writes)
+    def test_invalid_baseline(self):
         with self.assertRaises(sync.Stop):
             sync.plan(b'{}', b'old', TAG, b'new')
 
@@ -306,7 +311,7 @@ class SyncTests(unittest.TestCase):
                 raise TimeoutError()
             return response
         with self.assertRaises(TimeoutError):
-            sync.run(lost, self.public, REPO, self.local.sha, True, self.public.sha)
+            sync.run(lost, self.public, REPO, self.local.sha, True)
         self.assertTrue(self.local.branch)
         self.assertFalse(self.local.prs)
         self.assertEqual(self.local.writes.count("/git/refs"), 1)

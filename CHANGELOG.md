@@ -1,5 +1,10 @@
 # AgentOS changelog
 
+## v3.0.3
+
+- [Framework update PRs](docs/SYNC.md#permit-private-proposals) can run before agent activation. The Actions variable `AGENTOS_TEMPLATE_SYNC_SCOPE=framework` authorizes proposals independently of personal settings and the governance pin. Clear it for check-only mode.
+- Workflow files and other framework changes share one review PR. The installation can reuse one writer credential across releases.
+
 ## v3.0.2
 
 - Added this changelog and linked it from the [README](README.md).

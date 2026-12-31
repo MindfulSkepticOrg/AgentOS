@@ -58,11 +58,11 @@
     ],
     ".github/template-sync/sync.py": [
       "100644",
-      "85a53cca6cacd0b454a1a70fa0455c61b24deb730a93fb078b742156e0200eb6"
+      "355e951a0c486b23023bf033d47e65fdd679eaff12c2ae9ad953fa1374407695"
     ],
     ".github/template-sync/test_sync.py": [
       "100644",
-      "8a97cc23351eeb1220e65164ec71f9c33123d2001b242480dd7e2e1967f1aa6f"
+      "da4e4ffdeb0e748aaeb4e02b96cec943b9531390dbc94c60b8eec929fd369c62"
     ],
     ".github/workflows/checks.yml": [
       "100644",
@@ -70,7 +70,7 @@
     ],
     ".github/workflows/template-sync.yml": [
       "100644",
-      "ebc4443b90eea098689f66c41f72171c469b7684a94ebbbfe222bebdbec01a25"
+      "4dfc7d665849153713d24c80b7ca15cff216d1ed898938d10b01ea2bb1a5a657"
     ],
     "AGENTS.md": [
       "100644",
@@ -78,7 +78,7 @@
     ],
     "CHANGELOG.md": [
       "100644",
-      "569dbd2d2369f009d7fdb4e5af1d307f317dd22c21140ac1f9b8ae81aedcffed"
+      "b779eb04c87a20551f83437af69857c196b7891fe115a4c0b099cfccc1a744d3"
     ],
     "README.md": [
       "100644",
@@ -98,7 +98,7 @@
     ],
     "docs/DECISIONS.md": [
       "100644",
-      "5b4794fe4f15cf05d9cc03fa129828726653983da2258f9a5370efaa811b75bd"
+      "e8b390de5d1799cd9a276cf7e01f692fdd167fa265db7da31b2626194b7027f0"
     ],
     "docs/DEVELOPMENT.md": [
       "100644",
@@ -110,7 +110,7 @@
     ],
     "docs/SYNC.md": [
       "100644",
-      "f63f15587ccb144bed81773a8da822add59a3766525a806e727f9a4ccedc0477"
+      "2c15cafa6c69c06b88b1cac331bfd8e514cbbd80161488add55b912b430c03a8"
     ],
     "docs/TEMPLATE.md": [
       "100644",
@@ -145,5 +145,5 @@
       "e1608f478d1c452afb39ebdfed56d783c8199726f09b4c5b51cf1b54649a3b5e"
     ]
   },
-  "release": "v3.0.2"
+  "release": "v3.0.3"
 }

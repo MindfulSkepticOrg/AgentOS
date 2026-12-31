@@ -13,33 +13,31 @@ Verify every managed file against the chosen release and inspect the complete st
 ## Start with checks only
 
 1. Inspect the installed [workflow](../.github/workflows/template-sync.yml) and [reader](../.github/template-sync/sync.py). Protect them and the default branch from unauthorized changes. Use trusted GitHub-hosted runners. Ensure the upstream template has a published stable release.
-2. Enable Actions and set the repository Actions variable `AGENTOS_TEMPLATE_SYNC_ENABLED` to `true`. Leave `AGENTOS_TEMPLATE_SYNC_PIN` unset. Run **Template updates** on the default branch. Review its private log for the version, commit and outcome. Check-only needs contents read access.
+2. Enable Actions and set the repository Actions variable `AGENTOS_TEMPLATE_SYNC_ENABLED` to `true`. Leave `AGENTOS_TEMPLATE_SYNC_SCOPE` unset. Run **Template updates** on the default branch. Review its private log for the version, commit and outcome. Check-only needs contents read access.
 3. Review the reported additions, updates and deletions against the release. Pay particular attention to governance, skills, workflows, bootstrap and compatibility. Never import a release's personal defaults into an existing instance. A newer release does not change either installed URL.
 
 ## Permit private proposals
 
-Keep check-only mode unless all conditions below are met. The following is a separate, narrow maintenance authorization. It does not enable agent publication.
+The updater can open review PRs before agent activation. It never approves or merges a PR, enables agent operations or changes the installed governance pin.
 
-- Have a human administrator confirm no bypass for writers, no bot use of the reviewer's identity and no other workflow that automatically approves or merges these proposals. Install a single catch-all line `* @your-human-login` in private `.github/CODEOWNERS` with an eligible human reviewer who has write access. If you need different ownership rules, keep checks only. Protect the default branch with an active GitHub **ruleset** requiring a PR, at least one approval, Code Owner review and dismissal on new pushes. Require the template review and test checks for these PRs. Enable automatic merged branch deletion. Test rejected self-approval, stale review and direct push on a disposable instance first.
-- Verify GitHub permits the [workflow token](https://docs.github.com/en/actions/concepts/security/github_token) to create PRs in this repository. GitHub combines creation and approval in one setting. Evaluate all installed workflows before enabling it. Never grant agent access to the settings, variables, bypass rights or workflow edits.
-- After normal activation, the Owner may change only **Template proposals** to `enabled` in [settings](../user/configuration/SETTINGS.md). Set the repository variable `AGENTOS_TEMPLATE_SYNC_SCOPE` to `framework` to explicitly authorize the broader proposal scope. Existing guide-only permissions alone cannot enable it. The updater requires schema 1 and both other publication flags disabled. Set `AGENTOS_TEMPLATE_SYNC_PIN` to the full human-approved upstream governance commit matching your installed URL. This is the scheduler's independent binding. It cannot read Codex personalization. Remove it before changing client pins. Re-enable only after verification.
-- Disable the variable and cancel queued and running jobs to stop. Variables are snapshotted at queue time. Revoke access for an urgent stop. A settings change on the private default branch invalidates an in-flight base.
+1. For an existing framework installation using the old pin check, clear `AGENTOS_TEMPLATE_SYNC_SCOPE` and cancel pending runs first. Review and install the new `.github/workflows/template-sync.yml`, `.github/template-sync/sync.py` and matching tests together on the private default branch. Keep the current baseline until the full release is applied. The old publisher cannot bootstrap this change while inactive.
+2. For one PR covering all files, create a fine-grained token scoped to the private installation with **Contents**, **Pull requests** and **Workflows** set to **Read and write**. Save it once as the Actions repository secret `AGENTOS_WORKFLOW_WRITER`. Keep `AGENTOS_UPSTREAM_TOKEN` read-only. A token-created branch can trigger workflows before merge, so enable proposals only for a trusted release source.
+3. Keep `AGENTOS_TEMPLATE_SYNC_ENABLED=true` and set the Actions repository variable `AGENTOS_TEMPLATE_SYNC_SCOPE` to `framework`. This enables proposals even if the legacy **Template proposals** row says disabled. The updater ignores the old pin and per-release workflow approval variables.
+4. Run **Template updates**. Review the full diff and checks before merging. Branch rules and Code Owners can enforce review independently.
 
-GitHub plan, organization rules, runner availability or API restrictions may prevent these controls. Never weaken them to publish. The workflow can check rule parameters and the ownership file, but cannot prove human identity, independent authorship or absence of bypass credentials. Verify these out of band. The write job's repository token has contents and PR write scopes. GitHub grants those permissions across the repository. The locally installed workflow, review code and its change controls are trusted components.
+If the writer secret is absent, the publisher uses the built-in GitHub token. This fallback requires **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. GitHub can block workflow file changes or suppress checks with this token.
+
+Clear the scope to return to check-only mode. Set `AGENTOS_TEMPLATE_SYNC_ENABLED=false` to stop checks too. Cancel queued and running jobs when revoking access.
 
 ## What gets proposed
 
 Both jobs resolve the latest stable `vMAJOR.MINOR.PATCH` release independently. The upstream token is read-only and redirects are rejected. The installation token stays local. Only the check and publish script steps receive the optional upstream secret.
 
-Keep all personal files under `user/`. The updater excludes that entire directory, including future paths. It reads local settings for authorization and never downloads memory blobs. GitHub requires the installation’s reviewer policy at a supported location, so `.github/CODEOWNERS` stays under local control. The updater regenerates `.github/template-sync/manifest.json` from release tree metadata.
+Keep all personal files under `user/`. The updater excludes that entire directory, including future paths. It skips personal settings and memory blobs. GitHub requires the installation’s reviewer policy at a supported location, so `.github/CODEOWNERS` stays under local control. The updater regenerates `.github/template-sync/manifest.json` from release tree metadata.
 
 Every other regular file is eligible by default, including new directories, dotfiles, governance, skills, tests, binary assets, executable files and the updater itself. Files retain their Git modes. Symlinks, submodules, unsafe paths, incomplete trees and changed files over 2 MiB stop the run. The installation and upstream must use the same Git object format.
 
 The last accepted baseline records paths, modes and Git blob IDs. Newer releases can add files, update clean files and delete previously tracked files. Renames appear as deletions and additions. Local-only files and customizations survive when upstream leaves them alone. Conflicting changes stop the whole proposal. Reconcile them manually, then recheck. The PR can advance just the baseline if the release changes were already applied locally. Merging distributed files never changes the approved client pin. Review auto-discovered skills and instructions before checkout or merge.
-
-### Workflow changes
-
-GitHub restricts writes under `.github/workflows/`. Check-only mode reports these changes with the rest. Before publishing a branch, review the exact release and all code its workflows could execute on push or pull request. Set `AGENTOS_APPROVED_WORKFLOW_SOURCE` to that full release commit ID and provide the installation-only Actions secret `AGENTOS_WORKFLOW_WRITER` for a dedicated automation identity with Contents, Pull requests and Workflows write permissions on the private installation alone. Keep it separate from the upstream reader and human reviewer. Remove temporary credentials and approval after use. Without both, the updater stops before writing any part of that proposal. You can also apply workflow changes through independent human review first and rerun the check.
 
 ### Review and recovery
 
@@ -50,7 +48,7 @@ The publisher builds a tree over the current private base, verifies every change
 Run `python3 -I -B -m unittest discover -s .github/template-sync -v`. From a clean revision containing all release changes, generate the starting baseline for new installations. Substitute the intended release tag, inspect the result and commit the manifest before tagging.
 
 ```sh
-python3 -I -B .github/template-sync/sync.py baseline v3.0.1 > .github/template-sync/manifest.json
+python3 -I -B .github/template-sync/sync.py baseline v3.0.3 > .github/template-sync/manifest.json
 ```
 
 The generator reads the committed HEAD tree. The manifest excludes itself. Existing installations derive future baselines directly from release trees. Confirm inactive defaults, inspect history for private material and exercise a disposable installation before enabling production writes.
