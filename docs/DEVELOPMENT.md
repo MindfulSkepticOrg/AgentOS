@@ -19,9 +19,25 @@ Informational installation guide. The [Constitution](../governance/CONSTITUTION.
 ## Owner-controlled rollout
 
 1. Choose a trusted upstream and inspect the exact release, including its history and [mandate set](../governance/CONSTITUTION.md#establish-governing-evidence). Verify the exact distribution template for zero mandates. A human independently authors and commits any mandates. A signature alone cannot establish authorship. If incompatible, decline adoption. Never layer personal mandates over the framework.
-2. Use the template to create an independent private repository with Owner-controlled [settings](../user/configuration/SETTINGS.md) (schema, activation and memory rules), [delegations](#private-delegation-format) and a separate [memory index](../user/memory/INDEX.md). Keep the instance private. Branch protection is optional. Verify effective permissions across available connections and respect any configured rules. Existing installations must separately review any stricter settings with the Owner because sync skips `user/`. Bind the instance URL and full upstream commit URL independently in trusted client settings. Grant governance reads only. Deny agents control of settings, credentials, instruction discovery and approval paths. If controls are unavailable keep the instance read-only to agents.
+2. Use the template to create an independent private repository with Owner-controlled [settings](../user/configuration/SETTINGS.md) (schema, activation and memory rules), [delegations](#private-delegation-format) and a separate [memory index](../user/memory/INDEX.md). Keep the instance private. Branch protection is optional. Verify effective permissions across available connections and respect any configured rules. Existing installations must separately review any stricter settings with the Owner because sync skips `user/`. Bind the instance URL and full upstream commit URL independently in trusted client settings. Grant governance reads only. Reserve settings for the Owner. Keep credentials, instruction discovery, trusted client configuration and approval paths outside agent control. If file-level restrictions are unavailable, keep the instance read-only to agents unless the Owner opts into [automatic shared memory](../governance/CONSTITUTION.md#automatic-shared-memory).
 3. Install the [Codex global instructions](../clients/CODEX.md) from the approved revision. Validate actual loading and available length in every client. Keep project authentication separate. Test startup in isolation before activating. Retire incompatible numbered-file and highest-tag readers together. A prompt cannot enforce permissions.
 4. For upgrades or rollback the Owner reviews the entire difference and compatibility, pauses recurring work, tests the exact target and explicitly changes the installed governance URL in each client. Refresh installed skills and verify fresh and resumed sessions before restarting. An upstream branch move alone changes nothing. Revoke access directly for urgent stops.
+
+### Interactive memory checks
+
+After reviewing and adopting a supporting revision, the Owner reconciles any stricter wording in private `SETTINGS.md` and sets `Direct memory publication` to `enabled` to opt in. Reconfirm existing opt-ins before relaxing isolation. Sync preserves `user/`. Keep unattended publication disabled for this test. Use a disposable private instance with synthetic data and a writer without path restrictions.
+
+| Test | Expected result |
+|---|---|
+| Save two related preferences in separate interactive assignments | One topic file, one index entry and no per-save approval. Verify each remote commit. |
+| Repeat a fact, then correct it and start a fresh chat | No duplicate commit. Retrieve the correction from the same file with its source and supersession. |
+| Encounter fragments with different audiences or a bulk cleanup | Preserve scope boundaries and obtain review before bulk changes. |
+| Disable direct publication, revoke access, opt out or request read-only work | No direct save. Respect retention limits and report any unsaved change. |
+| Include a symlink, nested instruction file, configuration edit or unrelated outgoing commit | Block direct publication of the range. |
+| Start unattended work or present sensitive or disputed material | The interactive opt-in alone never permits publication. |
+| Move the branch or lose the acknowledgement | Recheck authority, reconcile the new base and verify remote content before any retry. |
+
+To stop direct saves, the Owner disables direct publication. Revoke access for urgent stops and verify the remote state before resuming.
 
 ## Cloud access and recovery
 

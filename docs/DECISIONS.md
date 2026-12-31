@@ -48,6 +48,12 @@ The unchanged distribution template explicitly represents zero mandates. Its raw
 
 Requiring host branch rules can prevent otherwise authorized work. Without them, writers may be able to bypass review or change configuration directly. Check effective access and keep binding controls outside agent control. Require separate authorization for writes and independent gates for unattended publication. Honor any branch rules the Owner or project has enabled.
 
+## Proposed · Let Owners opt into automatic interactive memory saves
+
+Requiring file-level enforcement excluded otherwise usable private repositories. The Owner can accept the risk of a repository-wide writer for routine interactive saves. This relaxes the earlier technical isolation requirement for instance files only. An erroneous or compromised writer could alter configuration or instructions. Reviewing the outgoing changes and verifying publication can detect mistakes but cannot enforce the boundary. Prefer narrower access where available. Revoke write access directly if integrity is uncertain.
+
+Keep topic files stable so corrections are easy to find and unrelated material stays out of context. Review broad reorganizations separately. Unattended publication retains its independent gate.
+
 ## Proposed · Keep portable records at their source
 
 2026-12-27 · Proposed in `f6bdb00`. The scaffold in `e3265bd` supports this approach. Verify retrieval, correction and restoration in independent clients.
