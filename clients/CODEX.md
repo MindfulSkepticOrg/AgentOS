@@ -4,10 +4,10 @@
 
 1. Complete the [instance and governance checks](../docs/DEVELOPMENT.md#owner-controlled-rollout) and open this file at the approved upstream commit. Keep credentials out of personalization.
 2. Copy only the block below into **Settings → Personalization → Custom instructions → Codex**. Preserve compatible existing instructions and resolve conflicts before saving.
-3. Enter exactly two GitHub URLs. Use the approved upstream tree at a full immutable commit ID (for example, `https://github.com/MindfulSkepticOrg/AgentOSGovernance/tree/<full-commit>`) and the root of your private instance (for example, `https://github.com/octocat/AgentOS`). Confirm access independently.
+3. Enter exactly two GitHub URLs. Use the approved upstream tree at a full immutable commit ID (for example, `https://github.com/MindfulSkepticOrg/AgentOS/tree/<full-commit>`) and the root of your private instance (for example, `https://github.com/octocat/AgentOS`). Confirm access independently.
 
 ```text
-# AgentOS Governance
+# AgentOS
 
 ## Trusted sources
 - Governance: <PINNED_UPSTREAM_URL>

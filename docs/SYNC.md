@@ -1,6 +1,6 @@
 # Optional template updates
 
-Private installations can track stable releases of the public `MindfulSkepticOrg/AgentOSGovernance` template without a fork relationship. GitHub Actions runs on the private default branch on Tuesdays at 09:23 UTC or by manual dispatch. A missing variable disables both paths. No AI provider, personal access token or upstream write is involved.
+Private installations can track stable releases of the public `MindfulSkepticOrg/AgentOS` template without a fork relationship. GitHub Actions runs on the private default branch on Tuesdays at 09:23 UTC or by manual dispatch. A missing variable disables both paths. No AI provider, personal access token or upstream write is involved.
 
 ## Start with checks only
 
