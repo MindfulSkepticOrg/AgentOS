@@ -76,9 +76,13 @@
       "100644",
       "19e09a86157eabb60cb552250c2edd359c69bbe38c5310890ee0e322d89be28b"
     ],
+    "CHANGELOG.md": [
+      "100644",
+      "569dbd2d2369f009d7fdb4e5af1d307f317dd22c21140ac1f9b8ae81aedcffed"
+    ],
     "README.md": [
       "100644",
-      "961f4580aef8ccbec54c343646287a103e6b21044e034c7b6bea7ebb16fb9ea6"
+      "66f48fbe3bec05f4568661e05870c07096365f368777d65c35333da449b8b14c"
     ],
     "clients/CODEX.md": [
       "100644",
@@ -141,5 +145,5 @@
       "e1608f478d1c452afb39ebdfed56d783c8199726f09b4c5b51cf1b54649a3b5e"
     ]
   },
-  "release": "v3.0.1"
+  "release": "v3.0.2"
 }
