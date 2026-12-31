@@ -1,5 +1,10 @@
 # AgentOS changelog
 
+## v3.0.4
+
+- Named the release check and PR creation steps in GitHub Actions so you can find their logs more easily.
+- Added a [sync quickstart](docs/SYNC-QUICKSTART.md) and [troubleshooting guide](docs/SYNC.md#troubleshooting).
+
 ## v3.0.3
 
 - [Framework update PRs](docs/SYNC.md#permit-private-proposals) can run before agent activation. The Actions variable `AGENTOS_TEMPLATE_SYNC_SCOPE=framework` authorizes proposals independently of personal settings and the governance pin. Clear it for check-only mode.

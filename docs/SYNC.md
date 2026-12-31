@@ -1,5 +1,7 @@
 # Optional template updates
 
+For a new private installation, follow the [sync quickstart](SYNC-QUICKSTART.md).
+
 Private installations can track stable releases of the `MindfulSkepticOrg/AgentOS` template without a fork relationship. GitHub Actions runs on the private default branch on Tuesdays at 09:23 UTC or by manual dispatch. Both paths require explicit enablement. The updater only reads upstream.
 
 For a private upstream, save a fine-grained personal access token as the **Actions repository secret** `AGENTOS_UPSTREAM_TOKEN` in the private installation. Grant **Contents: Read-only** on `MindfulSkepticOrg/AgentOS` alone and obtain any required organization approval. For a public upstream, omit the secret for anonymous reads. If GitHub denies access, the run stops. Check the token’s scope, approval and expiration before retrying.
@@ -42,6 +44,20 @@ The last accepted baseline records paths, modes and Git blob IDs. Newer releases
 ### Review and recovery
 
 The publisher builds a tree over the current private base, verifies every changed leaf and creates a new release branch without overwriting any ref. A pending proposal or previously proposed version suppresses duplicates. A failed run can leave unreachable Git objects or a branch. Inspect private remote state before retrying. If a branch exists without a PR, verify its exact parent, diff and tip before recovery. Never force-push. Review the actual release and PR contents as untrusted data. GitHub may require approving workflow runs separately. Reconfirm head, base, checks and human approval before **Rebase and merge**. To roll back, revert the guide and baseline together through review.
+
+## Troubleshooting
+
+Open **Actions → Template updates** and select the run. Expand **Check for framework updates** or **Create update pull request** in the relevant job.
+
+| Symptom | What to check |
+| --- | --- |
+| Both jobs skipped | Run on the private repository’s default branch and confirm the Actions variable `AGENTOS_TEMPLATE_SYNC_ENABLED` is exactly `true`. |
+| `No newer release` | Compare the logged version with the [local baseline](../.github/template-sync/manifest.json). A merge or tag alone does not publish a new stable release. |
+| `Framework update available` but **propose** skipped | Set the Actions variable `AGENTOS_TEMPLATE_SYNC_SCOPE` to `framework` and start a new run. |
+| Check stops before logging a release | Verify the upstream token’s access and expiration. Confirm GitHub marks a stable release with a tag such as `v3.0.4` as latest. |
+| Proposal fails during publication | Check the writer token’s repository selection and permissions in the [quickstart](SYNC-QUICKSTART.md). Inspect existing branches and PRs before retrying. |
+| Local customization or file and directory conflict | Compare the named path with the release, reconcile the conflict manually and rerun. |
+| `Release already proposed.` | Look for a closed or merged PR for that version. Follow [review and recovery](#review-and-recovery) before making further changes. |
 
 ## Maintainers
 
