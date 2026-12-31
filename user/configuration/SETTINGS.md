@@ -16,4 +16,4 @@ At milestones retain confirmed, useful low-risk preferences and reusable facts w
 
 For routine factual notes and index changes use review until independent controls restrict direct writes to safe notes and the Owner enables them. Review sensitive, disputed, bulk and mixed changes separately. Recheck the complete outgoing range, parent and publication rights. Use conditional writes and verify remote results before retry. Return a private draft or report unsaved state if blocked.
 
-Template proposals are a separate permission for the fixed documentation updater alone. See [template updates](../../docs/SYNC.md). They never authorize agents, other writes or merging.
+Template proposals are a separate permission for the framework updater with explicit repository opt-in. See [template updates](../../docs/SYNC.md). They never authorize agents, other writes or merging.

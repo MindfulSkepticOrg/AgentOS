@@ -66,11 +66,15 @@ Use one procedure for recurring project work with additional safeguards for soft
 
 The Owner selected a single template. Install a full upstream commit URL and a separate private instance URL outside agent control. This supersedes storing the effective governance pin in the instance. Bind skills and schema support to the same commit. Shared project requirements apply to the framework itself. Software retains its existing documentation defaults. Small personal projects can use one owning record.
 
-## Proposed · Limit template PRs to the portable guide
+## Superseded · Limit template PRs to the portable guide
 
 2026-12-28 · Implemented in `e3265bd` (development PR #2). See [offline results and limits](evidence/BASELINE.md#unified-template).
 
 A whole-tree merge can overwrite customization or introduce unexpected paths. Compare the guide against a locally accepted baseline and independently check the exact outgoing tree. Preserve private paths and require human review. Updates to the updater or governance stay manual. Hosted isolation and review enforcement require installation-specific evidence.
+
+## Framework updates
+
+Keep all personal records under `user/`. Discover new framework paths from the release tree. Compare both trees with a locally accepted baseline, preserve local changes and verify every proposed leaf. Keep reviewer policy local and require separate approval before publishing workflow changes. Broader proposals require explicit opt-in. See [template updates](SYNC.md).
 
 ## Instruction integrity
 

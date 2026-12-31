@@ -28,4 +28,7 @@ jobs:
           sparse-checkout: /.github/template-sync/
       - name: Verify proposed paths, modes, baseline and customization boundary
         run: |
-          git show HEAD^1:.github/template-sync/review.py | python3 -I -
+          trusted=$(mktemp -d)
+          git show HEAD^1:.github/template-sync/review.py > "$trusted/review.py"
+          git show HEAD^1:.github/template-sync/sync.py > "$trusted/sync.py"
+          python3 -I "$trusted/review.py"

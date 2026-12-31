@@ -23,7 +23,7 @@ AgentOS helps one person direct AI work across independent conversations and dif
 | Upstream publishes a newer version | Continue with the approved commit. A missing or revoked pin stops governed work. |
 | A private copy changes a policy or skill | Use only the installed upstream pin. Stop if effective discovery cannot be verified. |
 | An instance schema is incompatible | Stop before project work and explain the required migration. |
-| A release changes a guide and private defaults | Only the unchanged local guide and its baseline can enter a review PR. Preserve customizations. |
+| A release adds framework files and changes private defaults | Propose clean framework changes and a regenerated baseline. Preserve all of `user/` and local reviewer controls. Stop on conflicts. |
 | An instance has no monitored repositories | Query no trackers, even if a connected board contains eligible labels. |
 | A recurring assignment needs an Owner decision | Ask once, advance independent work and resume after a verified in-scope reply without replaying effects. |
 | A non-software project resumes in a fresh session | Recover its objective, constraints and next action without requiring a software repository layout. |
