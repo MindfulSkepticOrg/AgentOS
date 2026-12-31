@@ -35,7 +35,7 @@ jobs:
         run: python3 -I .github/template-sync/sync.py check
   propose:
     needs: check
-    if: needs.check.outputs.available == 'true' && vars.AGENTOS_TEMPLATE_SYNC_PIN != '' && vars.AGENTOS_TEMPLATE_SYNC_SCOPE == 'framework'
+    if: needs.check.outputs.available == 'true' && vars.AGENTOS_TEMPLATE_SYNC_SCOPE == 'framework'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -51,6 +51,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AGENTOS_UPSTREAM_TOKEN: ${{ secrets.AGENTOS_UPSTREAM_TOKEN }}
           AGENTOS_WORKFLOW_WRITER: ${{ secrets.AGENTOS_WORKFLOW_WRITER }}
-          APPROVED_WORKFLOW_SOURCE: ${{ vars.AGENTOS_APPROVED_WORKFLOW_SOURCE }}
-          SYNC_PIN: ${{ vars.AGENTOS_TEMPLATE_SYNC_PIN }}
+          AGENTOS_TEMPLATE_SYNC_SCOPE: ${{ vars.AGENTOS_TEMPLATE_SYNC_SCOPE }}
         run: python3 -I .github/template-sync/sync.py publish

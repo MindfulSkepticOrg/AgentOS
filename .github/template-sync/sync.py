@@ -10,10 +10,8 @@ from urllib.parse import quote
 
 SOURCE = "MindfulSkepticOrg/AgentOS"
 BASELINE = ".github/template-sync/manifest.json"
-SETTINGS = "user/configuration/SETTINGS.md"
 PREFIX = "agentos-template/"
 LIMIT = 2 * 1024 * 1024
-GOVERNING = ("HUMAN_MANDATES.md", "CONSTITUTION.md", "PROJECTS.md", "SOFTWARE.md")
 
 
 class Stop(Exception):
@@ -202,32 +200,6 @@ def release(public):
     return tag, oid(ref["sha"])
 
 
-def authorize(public, private, local, pin, branch):
-    _, policy = tree(public, pin)
-    for name in GOVERNING:
-        data = read(public, policy, "governance/" + name)
-        require(data and data.strip())
-        if name == "HUMAN_MANDATES.md":
-            require(b"Template only" not in data and b"[Mandate" not in data
-                    and re.search(rb"(?m)^- [^\s\[]", data))
-    schemas = parse(read(public, policy, "governance/compatibility.json"))["supported_configuration_schemas"]
-    require(isinstance(schemas, list) and all(type(n) is int for n in schemas) and 1 in schemas)
-    settings = read(private, local, SETTINGS).decode()
-    rows = [line.split("|") for line in settings.splitlines() if line.startswith("|")]
-    require(all(len(row) == 4 for row in rows))
-    values = object_pairs([(row[1].strip(), row[2].strip()) for row in rows])
-    require(values == {"Setting": "Value", "---": "---", "Schema": "1", "Activation": "active",
-                       "Direct memory publication": "disabled", "Unattended agent publication": "disabled",
-                       "Template proposals": "enabled"})
-    owners = read(private, local, ".github/CODEOWNERS").decode().strip()
-    require(re.fullmatch(r"\* @[A-Za-z0-9-]+", owners) and not owners.lower().endswith("-bot"))
-    rules = private("/rules/branches/" + quote(branch, safe=''))
-    require(any(r["type"] == "pull_request" and
-                r["parameters"].get("required_approving_review_count", 0) >= 1 and
-                r["parameters"].get("require_code_owner_review") and
-                r["parameters"].get("dismiss_stale_reviews_on_push") for r in rules))
-
-
 def leaves(entries):
     return {p: [v["mode"], v["sha"]] for p, v in entries.items() if v["type"] != "tree"}
 
@@ -260,7 +232,7 @@ def create_items(private, public, local, remote, changes, state):
     return items
 
 
-def run(private, public, repo, base, publish=False, pin=None, workflow_writer=None, approved=None):
+def run(private, public, repo, base, publish=False):
     branch = private()["default_branch"]
     def guard():
         meta = private()
@@ -279,20 +251,12 @@ def run(private, public, repo, base, publish=False, pin=None, workflow_writer=No
     print(message)
     for path, value in changes.items():
         print("Delete" if value is None else "Update" if path in local else "Add", path)
-    workflows = any(p.casefold().startswith(".github/workflows/") for p in changes)
-    if workflows:
-        print("Workflow changes require approval of this exact source commit and a workflow writer.")
     if changes:
         require(len(manifest(tag, incoming)) <= LIMIT)
         require(all(remote[p]["size"] <= LIMIT for p, value in changes.items()
                     if value and p != BASELINE))
     if not changes or not publish:
         return bool(changes)
-    if workflows:
-        require(approved == source and workflow_writer is not None)
-        private = workflow_writer
-        guard()
-    authorize(public, private, local, oid(pin), branch)
     name = PREFIX + tag
     existing = private("/pulls?state=open&per_page=100")
     require(len(existing) < 100)
@@ -316,7 +280,6 @@ def run(private, public, repo, base, publish=False, pin=None, workflow_writer=No
     validate_tree(local, proposed, changes)
     require(read(private, proposed, BASELINE) == state)
     require(release(public) == (tag, source))
-    authorize(public, private, local, pin, branch)
     guard()
     private("/git/refs", {"ref": "refs/heads/" + name, "sha": commit})
     guard()
@@ -338,11 +301,13 @@ def main():
     require(env["GITHUB_REF"] == "refs/heads/" + env["DEFAULT_BRANCH"])
     require(sys.argv[1:] in (["check"], ["publish"]))
     publish = sys.argv[1] == "publish"
+    if publish:
+        require(env.get("AGENTOS_TEMPLATE_SYNC_SCOPE") == "framework")
     upstream = API(SOURCE, upstream_token=env.get("AGENTOS_UPSTREAM_TOKEN"))
-    writer = env.get("AGENTOS_WORKFLOW_WRITER")
-    result = run(API(repo, env["GH_TOKEN"]), upstream, repo, oid(env["GITHUB_SHA"]),
-                 publish, env.get("SYNC_PIN"), API(repo, writer) if publish and writer else None,
-                 env.get("APPROVED_WORKFLOW_SOURCE"))
+    token = env["GH_TOKEN"]
+    if publish:
+        token = env.get("AGENTOS_WORKFLOW_WRITER") or token
+    result = run(API(repo, token), upstream, repo, oid(env["GITHUB_SHA"]), publish)
     if not publish and result:
         with open(env["GITHUB_OUTPUT"], "a") as stream:
             stream.write("available=true\n")

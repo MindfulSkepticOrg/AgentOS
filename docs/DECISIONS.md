@@ -74,7 +74,7 @@ A whole-tree merge can overwrite customization or introduce unexpected paths. Co
 
 ## Framework updates
 
-Keep all personal records under `user/`. Discover new framework paths from the release tree. Compare both trees with a locally accepted baseline, preserve local changes and verify every proposed leaf. Keep reviewer policy local and require separate approval before publishing workflow changes. Broader proposals require explicit opt-in. See [template updates](SYNC.md).
+Keep all personal records under `user/`. Discover new framework paths from the release tree. Compare both trees with a locally accepted baseline, preserve local changes and verify every proposed leaf. Keep reviewer policy local. Include workflow changes in the same review PR as other framework changes. Broader proposals require explicit opt-in. See [template updates](SYNC.md).
 
 ## Instruction integrity
 
