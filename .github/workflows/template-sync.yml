@@ -28,7 +28,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /.github/template-sync/sync.py
-      - id: scan
+      - name: Check for framework updates
+        id: scan
         env:
           GH_TOKEN: ${{ github.token }}
           AGENTOS_UPSTREAM_TOKEN: ${{ secrets.AGENTOS_UPSTREAM_TOKEN }}
@@ -47,7 +48,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /.github/template-sync/sync.py
-      - env:
+      - name: Create update pull request
+        env:
           GH_TOKEN: ${{ github.token }}
           AGENTOS_UPSTREAM_TOKEN: ${{ secrets.AGENTOS_UPSTREAM_TOKEN }}
           AGENTOS_WORKFLOW_WRITER: ${{ secrets.AGENTOS_WORKFLOW_WRITER }}

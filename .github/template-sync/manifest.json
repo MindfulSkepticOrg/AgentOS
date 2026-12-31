@@ -70,7 +70,7 @@
     ],
     ".github/workflows/template-sync.yml": [
       "100644",
-      "4dfc7d665849153713d24c80b7ca15cff216d1ed898938d10b01ea2bb1a5a657"
+      "25721bd3ef1bdc9e913c8110d75716f10f1268a82aaec4b8a6faffde3fc95072"
     ],
     "AGENTS.md": [
       "100644",
@@ -78,7 +78,7 @@
     ],
     "CHANGELOG.md": [
       "100644",
-      "b779eb04c87a20551f83437af69857c196b7891fe115a4c0b099cfccc1a744d3"
+      "5134149b8c5b481a4d726802e37ffb6d1ce935b95a221641c9570ba0fb66952f"
     ],
     "README.md": [
       "100644",
@@ -108,9 +108,13 @@
       "100644",
       "a76bb18511923054aa5514d07caf19290f409bc0a1eb9a16aba0ddc733f71e3f"
     ],
+    "docs/SYNC-QUICKSTART.md": [
+      "100644",
+      "32923d794d3df1f452d32ba4c3265650f5eb853f3bba6e6bf821628c67501420"
+    ],
     "docs/SYNC.md": [
       "100644",
-      "2c15cafa6c69c06b88b1cac331bfd8e514cbbd80161488add55b912b430c03a8"
+      "dd660f0845db91d618bd8a7e55f59d0eb6c6d75f037f15bac01bbfa689cecdfe"
     ],
     "docs/TEMPLATE.md": [
       "100644",
@@ -145,5 +149,5 @@
       "e1608f478d1c452afb39ebdfed56d783c8199726f09b4c5b51cf1b54649a3b5e"
     ]
   },
-  "release": "v3.0.3"
+  "release": "v3.0.4"
 }
