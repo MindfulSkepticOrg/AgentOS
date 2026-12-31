@@ -66,7 +66,7 @@
     ],
     ".github/workflows/checks.yml": [
       "100644",
-      "c03e89e9250202e00da923c38054cc5a9c1f079e9cec584118af0ca5cb9a5f18"
+      "198b67a7e493083bf994319e1c641f31b2e90859c9a8c1cff4b795604c4f75d8"
     ],
     ".github/workflows/template-sync.yml": [
       "100644",
@@ -149,5 +149,5 @@
       "e1608f478d1c452afb39ebdfed56d783c8199726f09b4c5b51cf1b54649a3b5e"
     ]
   },
-  "release": "v3.0.4"
+  "release": "v3.0.5"
 }

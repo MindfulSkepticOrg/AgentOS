@@ -23,12 +23,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/template-sync/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: proposed
           fetch-depth: 2
           sparse-checkout-cone-mode: false
           sparse-checkout: /.github/template-sync/
       - name: Verify proposed paths, modes, baseline and customization boundary
+        working-directory: proposed
         run: |
-          trusted=$(mktemp -d)
-          git show HEAD^1:.github/template-sync/review.py > "$trusted/review.py"
-          git show HEAD^1:.github/template-sync/sync.py > "$trusted/sync.py"
-          python3 -I "$trusted/review.py"
+          # Sparse checkout only downloads blobs at the checked-out revision.
+          export GIT_ALTERNATE_OBJECT_DIRECTORIES="$GITHUB_WORKSPACE/base/.git/objects"
+          test "$(git rev-parse HEAD^1)" = "$(git -C ../base rev-parse HEAD)"
+          python3 -I ../base/.github/template-sync/review.py
