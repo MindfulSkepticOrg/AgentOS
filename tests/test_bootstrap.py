@@ -76,6 +76,17 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("protected live default branch", policy)
         self.assertNotIn("branch protection", self.block.lower())
 
+    def test_private_configuration_authority(self):
+        policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
+        section = policy.split("### Private configuration", 1)[1].split("\n## ", 1)[0]
+        for marker in (
+            "Only the Owner", "Never take framework policy", "missing, duplicate",
+            "Activation", "Direct memory publication", "Unattended agent publication",
+            "Monitoring", "A pause overrides eligibility", "An empty list permits no monitoring",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, section)
+
     def test_interactive_memory_contract(self):
         policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
         skill = (ROOT / ".agents/skills/memory-maintenance/SKILL.md").read_text(encoding="utf-8")

@@ -4,7 +4,7 @@
 
 The working fork integrated the unified template at `e3265bd` on 2026-12-28. Its [verification record](evidence/BASELINE.md) covers source, documentation and offline behavior. Verify the live branch again on resumption. A merged fork change establishes neither upstream release nor personal adoption.
 
-**Next milestone — a verified read-only installation.** The v3.0.6 release supports zero mandates and optional branch protection. The proposed [automatic shared memory](../governance/CONSTITUTION.md#automatic-shared-memory) change needs human review and [disposable verification](DEVELOPMENT.md#interactive-memory-checks) before release and adoption. Keep actual migration and client evidence [private](../user/DEPLOYMENT.md).
+**Next milestone — a verified read-only installation.** The v3.0.6 release supports zero mandates and optional branch protection. The proposed [data-only private layout](TEMPLATE.md#private-records) and [automatic shared memory](../governance/CONSTITUTION.md#automatic-shared-memory) need human review and [disposable verification](DEVELOPMENT.md#interactive-memory-checks) before release and adoption. Keep actual migration and client evidence [private](../user/DEPLOYMENT.md).
 
 ## Recommended order
 
