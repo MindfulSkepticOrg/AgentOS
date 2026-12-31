@@ -1,6 +1,145 @@
 {
-  "release": "v0.0.0",
   "files": {
-    "docs/TEMPLATE.md": "78f99fdc6562c3397efe1a1bc751e0f03dad4e46565d16c5cc2a2fff873aedfa"
-  }
+    ".agents/skills/change-plan/SKILL.md": [
+      "100644",
+      "525d1b12cc4a0b0f4254ff1a1387cf2558bb7a799b59dfc3a2a81e26e8ecca5f"
+    ],
+    ".agents/skills/code-review/SKILL.md": [
+      "100644",
+      "d23ec90f8801ab77d38f3b2731d878b9eb527f61cdf223f9022f8468d14ad710"
+    ],
+    ".agents/skills/github-issues/SKILL.md": [
+      "100644",
+      "1b8d1e591b29dd5c473e511e315d95d0b17a14299182d9b11542ca73ac593209"
+    ],
+    ".agents/skills/household-admin/SKILL.md": [
+      "100644",
+      "810d290802b8986bcbaf9c4573d64b65ba6036331e9bdfb41077430468a903e5"
+    ],
+    ".agents/skills/memory-maintenance/SKILL.md": [
+      "100644",
+      "4975a5a11aa7f8b38b4b25fa3c7dc398a04cd60923adfb13a6109a0153f87016"
+    ],
+    ".agents/skills/project-brief/SKILL.md": [
+      "100644",
+      "488fb2aec3a5d2c2f423e618ea19d1ccabb9192336c458073c2155c36a36daf7"
+    ],
+    ".agents/skills/project-management/SKILL.md": [
+      "100644",
+      "5bfe18a403a2ed3b679bc1cc7bf7c8734b6b41590dccb4bf90c2e8a950b5622e"
+    ],
+    ".agents/skills/recurring-work/SKILL.md": [
+      "100644",
+      "34a32d63cadccedec40cab6935bfdc49be3fee27842932af374930dc0d6c5072"
+    ],
+    ".agents/skills/repo-audit/SKILL.md": [
+      "100644",
+      "d1b226019ef8a6dd5eb602323ace9857fc28c3f106e651350b20eccb3d99c1c8"
+    ],
+    ".agents/skills/software-reassessment/SKILL.md": [
+      "100644",
+      "d09e83a424bb20b9ae635e1cddebdb09114be0c2f80bebde103b7ff80bbef9e7"
+    ],
+    ".agents/skills/test-plan/SKILL.md": [
+      "100644",
+      "307463662065c96f550bd805adbd937f04b09b3db0ad1b280c10bc2ff679cde7"
+    ],
+    ".agents/skills/trip-plan/SKILL.md": [
+      "100644",
+      "9d13f3d5544af61dd1334197a005201f085768193620dafcd2118eec1c7f326c"
+    ],
+    ".agents/skills/weekly-plan/SKILL.md": [
+      "100644",
+      "de7d818351f57495cd748cfe038b5e912dd4845a6912f9d247e9f95218d41fe4"
+    ],
+    ".github/template-sync/review.py": [
+      "100644",
+      "a2f67513a02293b65e54c0cb74c7cb532ec08cc236e177bf3ea76dbe2458c797"
+    ],
+    ".github/template-sync/sync.py": [
+      "100644",
+      "85a53cca6cacd0b454a1a70fa0455c61b24deb730a93fb078b742156e0200eb6"
+    ],
+    ".github/template-sync/test_sync.py": [
+      "100644",
+      "8a97cc23351eeb1220e65164ec71f9c33123d2001b242480dd7e2e1967f1aa6f"
+    ],
+    ".github/workflows/checks.yml": [
+      "100644",
+      "c03e89e9250202e00da923c38054cc5a9c1f079e9cec584118af0ca5cb9a5f18"
+    ],
+    ".github/workflows/template-sync.yml": [
+      "100644",
+      "ebc4443b90eea098689f66c41f72171c469b7684a94ebbbfe222bebdbec01a25"
+    ],
+    "AGENTS.md": [
+      "100644",
+      "19e09a86157eabb60cb552250c2edd359c69bbe38c5310890ee0e322d89be28b"
+    ],
+    "README.md": [
+      "100644",
+      "961f4580aef8ccbec54c343646287a103e6b21044e034c7b6bea7ebb16fb9ea6"
+    ],
+    "clients/CODEX.md": [
+      "100644",
+      "83540254633b48f441e7454e8e51e1c0e0f2fc7a6a6f015ba02de385bba61571"
+    ],
+    "docs/ARCHITECTURE.md": [
+      "100644",
+      "63f2ef02ffc530f9beead02a4415e471dd43847358b17f0e17acf2dbe8be751f"
+    ],
+    "docs/CURRENT_STATE.md": [
+      "100644",
+      "41d56ee5086492d28e29dc879c7b89899457eb3dd3c1e626f2f502e8bf79c2c6"
+    ],
+    "docs/DECISIONS.md": [
+      "100644",
+      "5b4794fe4f15cf05d9cc03fa129828726653983da2258f9a5370efaa811b75bd"
+    ],
+    "docs/DEVELOPMENT.md": [
+      "100644",
+      "48e22bca8ece882cf3548a081c54e69cab2c734f463e858c52f8a4a1e25db3d7"
+    ],
+    "docs/PRODUCT.md": [
+      "100644",
+      "a76bb18511923054aa5514d07caf19290f409bc0a1eb9a16aba0ddc733f71e3f"
+    ],
+    "docs/SYNC.md": [
+      "100644",
+      "f63f15587ccb144bed81773a8da822add59a3766525a806e727f9a4ccedc0477"
+    ],
+    "docs/TEMPLATE.md": [
+      "100644",
+      "0fa1a2090f5caca758153fc3f45ebe5ee0fe89b4a674524ecb25e146c6788a6f"
+    ],
+    "docs/evidence/BASELINE.md": [
+      "100644",
+      "28f54c4ee49852ffef350f5aa57991c72617cc4796402fe3640ddeeae84fd72f"
+    ],
+    "governance/CONSTITUTION.md": [
+      "100644",
+      "4c6326f29082f0cdeef00845a1984f98af3ae81619968e1c440b131977866a97"
+    ],
+    "governance/HUMAN_MANDATES.md": [
+      "100644",
+      "9fc944a3550e37cae48b36c4b560c1825e5e9ff8e8b9b9f2f421fecd5422b487"
+    ],
+    "governance/PROJECTS.md": [
+      "100644",
+      "15723744602524aa5e50cc1b3ec435603ebc3bacb3326402122a97d85a36b0e9"
+    ],
+    "governance/SOFTWARE.md": [
+      "100644",
+      "64d76cf9d004fae0977d272b9c0a8c4436b569a4ffac24b7c5a3d6b969295f56"
+    ],
+    "governance/compatibility.json": [
+      "100644",
+      "f1b330417fa60b8ae3f68cef7ed75ac1e0eef6d379ab3b507777c96e556e1993"
+    ],
+    "tests/test_bootstrap.py": [
+      "100644",
+      "e1608f478d1c452afb39ebdfed56d783c8199726f09b4c5b51cf1b54649a3b5e"
+    ]
+  },
+  "release": "v3.0.1"
 }

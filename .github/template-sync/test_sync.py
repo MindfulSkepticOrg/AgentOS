@@ -105,11 +105,16 @@ class GitAPI:
                          require_code_owner_review=True, dismiss_stale_reviews_on_push=True))] if self.protected else []
         if path.startswith("/pulls?"):
             return self.prs
+        if path == "/git/blobs":
+            data = base64.b64decode(body["content"])
+            return {"sha": self.git("hash-object", "-w", "--stdin", data=data).decode().strip()}
         if path == "/git/trees":
             self.git("read-tree", body["base_tree"])
             for item in body["tree"]:
-                sha = self.git("hash-object", "-w", "--stdin", data=item["content"].encode()).strip()
-                self.git("update-index", "--cacheinfo", item["mode"], sha, item["path"])
+                if item["sha"] is None:
+                    self.git("update-index", "--force-remove", item["path"])
+                else:
+                    self.git("update-index", "--add", "--cacheinfo", item["mode"], item["sha"], item["path"])
             if self.inject:
                 self.git("update-index", "--force-remove", "user/memory/private.md")
             return {"sha": self.git("write-tree").decode().strip()}
@@ -142,13 +147,18 @@ class SyncTests(unittest.TestCase):
 | Unattended agent publication | disabled |
 | Template proposals | enabled |
 """
-        self.local = repo({sync.SETTINGS: settings, sync.BASELINE: sync.manifest("v0.0.0", b"old"),
-                           sync.GUIDE: b"old", ".github/CODEOWNERS": b"* @owner",
-                           "user/memory/private.md": b"private data"})
+        old = repo({"docs/TEMPLATE.md": b"old", "obsolete.txt": b"remove me"})
+        tracked = sync.snapshot(sync.tree(old, old.sha)[1])
+        self.local = repo({sync.SETTINGS: settings, sync.BASELINE: sync.manifest("v0.0.0", tracked),
+                           "docs/TEMPLATE.md": b"old", "obsolete.txt": b"remove me",
+                           ".github/CODEOWNERS": b"* @owner", "local.txt": b"keep",
+                           "user/DEPLOYMENT.md": b"local evidence", "user/memory/private.md": b"private data"})
         files = {"governance/" + name: b"- synthetic fixture" for name in sync.GOVERNING}
-        files.update({sync.GUIDE: b"new", "governance/compatibility.json": b'{"supported_configuration_schemas":[1]}',
-                      "user/memory/private.md": b"upstream", "extra.md": b"surprise",
-                      ".github/workflows/new.yml": b"untrusted"})
+        files.update({"docs/TEMPLATE.md": b"new", "governance/compatibility.json": b'{"supported_configuration_schemas":[1]}',
+                      "user/memory/private.md": b"upstream", "user/future.txt": b"upstream",
+                      "user/DEPLOYMENT.md": b"upstream", sync.SETTINGS: b"upstream",
+                      ".github/CODEOWNERS": b"* @other", "future/data.bin": b"\0\xff",
+                      ".agents/skills/new/SKILL.md": b"new skill", sync.BASELINE: b"ignored"})
         self.public = repo(files)
 
     def execute(self, publish=True):
@@ -161,36 +171,96 @@ class SyncTests(unittest.TestCase):
         self.assertFalse(self.execute())
         self.assertEqual(len(self.local.prs), 1)
         self.assertNotIn(b"private data", self.local.reads)
-        self.assertNotIn(b"surprise", self.public.reads)
+        self.assertNotIn(b"upstream", self.public.reads)
+        self.assertNotIn(b"ignored", self.public.reads)
+        proposed = sync.tree(self.local, self.local.branch)[1]
+        original = sync.tree(self.local, self.local.sha)[1]
+        for path in original:
+            if not sync.managed(path) and path != sync.BASELINE:
+                self.assertEqual(proposed[path], original[path])
+        self.assertNotIn("user/future.txt", proposed)
+        self.assertNotIn("obsolete.txt", proposed)
+        self.assertEqual(proposed["local.txt"], original["local.txt"])
+        self.assertEqual(sync.read(self.local, proposed, "future/data.bin"), b"\0\xff")
+        self.assertIn(".agents/skills/new/SKILL.md", proposed)
+        self.assertIn("governance/CONSTITUTION.md", proposed)
         self.assertFalse(self.public.writes)
         git = self.local.git
         self.assertEqual(git("show", self.local.branch + ":user/memory/private.md"), b"private data")
         git("read-tree", "HEAD")
         git("merge", "-q", "--no-ff", self.local.branch, "-m", "mock PR merge")
         script = Path(__file__).with_name("review.py")
-        subprocess.run(["python3", "-I", script], cwd=self.local.folder, check=True)
+        subprocess.run(["python3", "-I", "-B", script], cwd=self.local.folder, check=True)
         Path(self.local.folder, "unexpected").touch()
         git("add", "unexpected")
         git("commit", "--amend", "-qm", "extra path")
-        self.assertNotEqual(subprocess.run(["python3", "-I", script], cwd=self.local.folder,
+        self.assertNotEqual(subprocess.run(["python3", "-I", "-B", script], cwd=self.local.folder,
                                            capture_output=True).returncode, 0)
 
     def test_conflicts_deletions_repeat_and_downgrade(self):
-        old = sync.manifest(TAG, b"old")
-        for local, remote in [(None, b"x"), (b"mine", b"x"), (b"old", None),
-                              (b"mine", b"old"), (b"new", b"new")]:
-            self.assertFalse(sync.plan(old, local, "v2.0.0", remote)[1])
+        def files(sha):
+            return {"file": ["100644", sha * 40]} if sha else {}
+        old = sync.manifest(TAG, files("a"))
+        for local, remote in [(None, "b"), ("c", "b"), ("c", None), ("c", "a")]:
+            self.assertFalse(sync.plan(old, files(local), "v2.0.0", files(remote))[1])
         for tag in [TAG, "v0.9.0"]:
-            self.assertFalse(sync.plan(old, b"old", tag, b"new")[1])
+            self.assertFalse(sync.plan(old, files("a"), tag, files("b"))[1])
+        self.assertFalse(sync.plan(old, {"new": files("a")["file"]}, "v2.0.0",
+                                   {"new": files("b")["file"]})[1])
+
+    def test_executable_mode_and_local_changes(self):
+        old = {"tool": ["100644", "a" * 40], "custom": ["100644", "b" * 40]}
+        current = dict(old, custom=["100644", "c" * 40])
+        incoming = dict(old, tool=["100755", "a" * 40])
+        _, changes = sync.plan(sync.manifest(TAG, old), current, "v2.0.0", incoming)
+        self.assertEqual(set(changes), {"tool", sync.BASELINE})
+        self.assertEqual(changes["tool"], incoming["tool"])
+
+    def test_new_directory_cannot_replace_local_file(self):
+        old = {"existing": ["100644", "a" * 40]}
+        current = dict(old, new=["100644", "b" * 40])
+        incoming = {**old, "new/file": ["100644", "c" * 40]}
+        self.assertFalse(sync.plan(sync.manifest(TAG, old), current, "v2.0.0", incoming)[1])
+
+    def test_next_release_discovers_new_files_without_manifest_edits(self):
+        self.assertTrue(self.execute())
+        self.local.sha = self.local.branch
+        self.local.prs.clear()
+        Path(self.public.folder, "future/new.txt").write_bytes(b"future")
+        self.public.git("add", ".")
+        self.public.git("commit", "-qm", "another new file")
+        self.public.sha = self.public.git("rev-parse", "HEAD").decode().strip()
+        with patch(__name__ + ".TAG", "v1.0.1"):
+            self.assertTrue(self.execute())
+            self.assertEqual(self.local.git("show", self.local.branch + ":future/new.txt"), b"future")
+            self.local.sha = self.local.branch
+            self.assertFalse(self.execute(False))
+
+    def test_workflow_requires_exact_approval_and_writer(self):
+        workflow = Path(self.public.folder, ".github/workflows/new.yml")
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text("name: new")
+        self.public.git("add", ".")
+        self.public.git("commit", "-qm", "add workflow")
+        self.public.sha = self.public.git("rev-parse", "HEAD").decode().strip()
+        self.assertTrue(self.execute(False))
+        for writer, source in [(None, self.public.sha), (self.local, "a" * 40)]:
+            with self.assertRaises(sync.Stop):
+                sync.run(self.local, self.public, REPO, self.local.sha, True,
+                         self.public.sha, writer, source)
+        self.assertFalse(self.local.writes)
+        self.assertTrue(sync.run(self.local, self.public, REPO, self.local.sha, True,
+                                 self.public.sha, self.local, self.public.sha))
 
     def test_reject_unsafe_data(self):
-        for path in ["user/memory/private.md", "../file", ".github/workflows/test.yml"]:
-            raw = sync.manifest(TAG, b"x").replace(sync.GUIDE.encode(), path.encode())
+        for path in ["user/memory/private.md", "USER/new", "../file", ".git/config",
+                     ".github/CODEOWNERS", sync.BASELINE, "a\\b"]:
+            raw = sync.manifest(TAG, {path: ["100644", "a" * 40]})
             with self.assertRaises(sync.Stop):
-                sync.plan(raw, b"x", "v2.0.0", b"new")
-        for mode in ("120000", "160000", "100755"):
+                sync.baseline(raw)
+        for mode in ("120000", "160000"):
             with self.assertRaises(sync.Stop):
-                sync.read(None, {"file": {"mode": mode}}, "file")
+                sync.snapshot({"file": {"type": "blob", "mode": mode}})
         with self.assertRaises(sync.Stop):
             sync.API(sync.SOURCE, "private-token")
         with self.assertRaises(sync.Stop):
