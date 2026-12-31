@@ -76,6 +76,34 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("protected live default branch", policy)
         self.assertNotIn("branch protection", self.block.lower())
 
+    def test_private_configuration_authority(self):
+        policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
+        section = policy.split("### Private configuration", 1)[1].split("\n## ", 1)[0]
+        for marker in (
+            "Only the Owner", "Never take framework policy", "missing, duplicate",
+            "Activation", "Direct memory publication", "Unattended agent publication",
+            "Monitoring", "A pause overrides eligibility", "An empty list permits no monitoring",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, section)
+
+    def test_interactive_memory_contract(self):
+        policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
+        skill = (ROOT / ".agents/skills/memory-maintenance/SKILL.md").read_text(encoding="utf-8")
+        section = policy.split("### Automatic shared memory", 1)[1].split("\n## ", 1)[0]
+        for marker in (
+            "Direct memory publication", "without per-save approval",
+            "sensitive, disputed, bulk or mixed changes", "user/memory/",
+            "symlinks", "entire outgoing range",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, section)
+                self.assertIn(marker, skill)
+        self.assertIn("No file-level write restrictions are required", section)
+        self.assertIn("never covers unattended publication or project records", section)
+        self.assertIn("If nothing changed, make no commit", section)
+        self.assertNotIn("Direct memory publication", self.block)
+
     def test_operations_stay_in_governance(self):
         for name, markers in {
             "CONSTITUTION.md": ("SETTINGS.md", "DELEGATIONS.md",

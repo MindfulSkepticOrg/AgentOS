@@ -80,7 +80,7 @@ Implementation alone stays local. Use a dedicated task branch and reviewed PR in
 
 In a checkout, before each commit fetch again and independently verify the remote base and assigned branch. Stop on movement or unrelated changes. Review the complete outgoing range and diff, including staged, unstaged and new files. Stage only intended changes and inspect the staged result. For consequential changes perform a separate adversarial pass through failure and recovery. Seek independent review when authorized and distinguish it from self-review.
 
-Project notes follow the PR path unless the Owner authorizes a project-specific direct memory exception. Only purely factual records of existing decisions, observations, risks or evidence qualify. Classify by content. Instructions, specifications, procedures, implementation, tests, configuration, automation and mixed changes require review. Never split changes to evade it.
+For private instance notes follow [automatic shared memory](CONSTITUTION.md#automatic-shared-memory). Project notes follow the PR path unless the Owner authorizes a project-specific direct memory exception. Only purely factual records of existing decisions, observations, risks or evidence qualify. Classify by content. Instructions, specifications, procedures, implementation, tests, configuration, automation and mixed changes require review. Never split changes to evade it.
 
 For an authorized exception, verify the entire outgoing range contains only eligible changes. Commit on the verified default branch and push by fast-forward only if repository controls permit. Stop on movement or rejection. Preserve local work and verify the remote result.
 

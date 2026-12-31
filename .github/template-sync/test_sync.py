@@ -151,7 +151,9 @@ class SyncTests(unittest.TestCase):
         self.local = repo({"user/configuration/SETTINGS.md": settings, sync.BASELINE: sync.manifest("v0.0.0", tracked),
                            "docs/TEMPLATE.md": b"old", "obsolete.txt": b"remove me",
                            "local.txt": b"keep",
-                           "user/DEPLOYMENT.md": b"local evidence", "user/memory/private.md": b"private data"})
+                           "user/DEPLOYMENT.md": b"local evidence", "user/memory/private.md": b"private data",
+                           "user/README.md": b"legacy private notes",
+                           "user/configuration/DELEGATIONS.md": b"private delegations"})
         files = {"governance/CONSTITUTION.md": b"fixture",
                  "docs/TEMPLATE.md": b"new", "future/data.bin": b"\0\xff",
                  "user/memory/private.md": b"upstream", "user/future.txt": b"upstream",
@@ -169,7 +171,8 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(self.execute())
         self.assertFalse(self.execute())
         self.assertEqual(len(self.local.prs), 1)
-        self.assertNotIn(b"private data", self.local.reads)
+        for value in (b"private data", b"legacy private notes", b"private delegations"):
+            self.assertNotIn(value, self.local.reads)
         self.assertNotIn(b"upstream", self.public.reads)
         self.assertNotIn(b"ignored", self.public.reads)
         proposed = sync.tree(self.local, self.local.branch)[1]
