@@ -5,12 +5,49 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 import sync
 
 REPO = "example/private"
 TAG = "v1.0.0"
+
+
+class AuthenticationTests(unittest.TestCase):
+    def test_workflow_credentials(self):
+        env = {"SYNC_ENABLED": "true", "GITHUB_REPOSITORY": REPO,
+               "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": "refs/heads/main",
+               "DEFAULT_BRANCH": "main", "GITHUB_SHA": "a" * 40, "GH_TOKEN": "local"}
+        for mode in ("check", "publish"):
+            for secret in ("", "read-only"):
+                with self.subTest(mode=mode, secret=secret), patch.dict(
+                    os.environ, dict(env, AGENTOS_UPSTREAM_TOKEN=secret), clear=True
+                ), patch.object(sync.sys, "argv", ["sync.py", mode]), patch.object(
+                    sync, "run", return_value=False
+                ) as run:
+                    sync.main()
+                    local, upstream = run.call_args.args[:2]
+                    self.assertEqual(local.headers["Authorization"], "Bearer local")
+                    self.assertEqual(upstream.root, "https://api.github.com/repos/" + sync.SOURCE)
+                    self.assertEqual(upstream.headers.get("Authorization"),
+                                     "Bearer read-only" if secret else None)
+                    with self.assertRaises(sync.Stop):
+                        upstream("/git/refs", {})
+
+    def test_upstream_token_rejected_for_installation(self):
+        with self.assertRaises(sync.Stop):
+            sync.API(REPO, "local", upstream_token="read-only")
+
+    def test_denied_upstream_read_stops_without_retry(self):
+        upstream = sync.API(sync.SOURCE, upstream_token="expired")
+        with patch.object(sync.urllib.request, "build_opener") as opener:
+            request = opener.return_value.open
+            request.side_effect = HTTPError(upstream.root, 401, "Denied", {}, None)
+            with self.assertRaises(HTTPError):
+                sync.release(upstream)
+            request.assert_called_once()
+            self.assertEqual(request.call_args.args[0].get_header("Authorization"), "Bearer expired")
 
 
 class GitAPI:
