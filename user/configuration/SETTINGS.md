@@ -7,7 +7,7 @@
 | Direct memory publication | disabled |
 | Unattended agent publication | disabled |
 
-Only the Owner can change these controls. Activation requires reviewed governance in trusted client settings and an independently protected default branch. The installed URLs determine identity and authority. A copied framework or a note cannot change either. Reject missing, duplicate or unknown settings values. Keep credentials elsewhere.
+Only the Owner can change these controls. Activation requires reviewed governance in trusted client settings. The installed URLs determine identity and authority. A copied framework or a note cannot change either. Reject missing, duplicate or unknown settings values. Keep credentials elsewhere.
 
 ## Memory after activation
 

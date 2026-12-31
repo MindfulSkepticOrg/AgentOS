@@ -14,7 +14,7 @@ Verify every managed file against the chosen release and inspect the complete st
 
 ## Start with checks only
 
-1. Inspect the installed [workflow](../.github/workflows/template-sync.yml) and [reader](../.github/template-sync/sync.py). Protect them and the default branch from unauthorized changes. Use trusted GitHub-hosted runners. Ensure the upstream template has a published stable release.
+1. Inspect the installed [workflow](../.github/workflows/template-sync.yml) and [reader](../.github/template-sync/sync.py). Restrict who can change these files and publish updates. Branch protection is optional. Use trusted GitHub-hosted runners. Ensure the upstream template has a published stable release.
 2. Enable Actions and set the repository Actions variable `AGENTOS_TEMPLATE_SYNC_ENABLED` to `true`. Leave `AGENTOS_TEMPLATE_SYNC_SCOPE` unset. Run **Template updates** on the default branch. Review its private log for the version, commit and outcome. Check-only needs contents read access.
 3. Review the reported additions, updates and deletions against the release. Pay particular attention to governance, skills, workflows, bootstrap and compatibility. Never import a release's personal defaults into an existing instance. A newer release does not change either installed URL.
 
