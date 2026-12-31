@@ -17,7 +17,7 @@ This is a dependency order for planning. It grants no permission to change setti
 5. **Pilot recurring work.** After startup and continuity succeed, test one serialized read-only run, blocked-task switching, reply attribution and interruption using the [disposable checks](DEVELOPMENT.md#disposable-acceptance-checks). Keep questions as drafts.
 6. **Evaluate writes per operation.** Require independent checks for current authority, revocation, exclusive writers, publication and any mandatory usage limits. Keep each unproven operation disabled.
 
-**Optional parallel trial.** Once a public stable release exists, test [template checks](SYNC.md) on a disposable private copy. Verify hosted permissions, human review, bypass restrictions and recovery before enabling proposals. This trial need not delay ordinary read-only use.
+**Optional parallel trial.** Once an accessible stable upstream release exists, test [template checks](SYNC.md) on a disposable private copy. Verify hosted permissions, human review, bypass restrictions and recovery before enabling proposals. This trial need not delay ordinary read-only use.
 
 ## Open design question
 

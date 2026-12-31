@@ -1,4 +1,4 @@
-"""One-way guide updates. No private input selects a public URL or destination path."""
+"""One-way guide updates. No private input selects an upstream URL or destination path."""
 import base64
 import hashlib
 import json
@@ -83,16 +83,21 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class API:
-    def __init__(self, repo, token=None):
+    def __init__(self, repo, token=None, *, upstream_token=None):
         require(re.fullmatch(r'[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+', repo))
-        require((repo.lower() == SOURCE.lower()) == (token is None))
+        self.upstream = repo.lower() == SOURCE.lower()
+        if self.upstream:
+            require(token is None)
+            token = upstream_token
+        else:
+            require(token and upstream_token is None)
         self.root = "https://api.github.com/repos/" + repo
         self.headers = {"Accept": "application/vnd.github+json", "User-Agent": "AgentOS-sync"}
         if token:
             self.headers["Authorization"] = "Bearer " + token
 
     def __call__(self, path="", body=None):
-        require(body is None or "Authorization" in self.headers)
+        require(body is None or not self.upstream)
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(self.root + path, data=data,
                                      headers={**self.headers, "Content-Type": "application/json"})
@@ -239,7 +244,8 @@ def main():
     require(env["GITHUB_REF"] == "refs/heads/" + env["DEFAULT_BRANCH"])
     require(sys.argv[1:] in (["check"], ["publish"]))
     publish = sys.argv[1] == "publish"
-    result = run(API(repo, env["GH_TOKEN"]), API(SOURCE), repo, oid(env["GITHUB_SHA"]),
+    upstream = API(SOURCE, upstream_token=env.get("AGENTOS_UPSTREAM_TOKEN"))
+    result = run(API(repo, env["GH_TOKEN"]), upstream, repo, oid(env["GITHUB_SHA"]),
                  publish, env.get("SYNC_PIN"))
     if not publish and result:
         with open(env["GITHUB_OUTPUT"], "a") as stream:
