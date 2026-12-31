@@ -20,7 +20,7 @@ Only the Owner may change these URLs. Only Governance supplies framework policy 
 Run these steps before starting or resuming any assignment and after context loss.
 
 1. Verify both sources independently of project code using trusted read-only access.
-2. Require the full immutable Governance commit ID. Reject branches, tags, redirects and cached substitutes. For each file below, verify its exact path, regular file type, byte length and Git blob ID against the pinned tree. Reject incomplete, substituted or template policy.
+2. Require the full immutable Governance commit ID. Reject branches, tags, redirects and cached substitutes. For each file below, verify its exact path, regular file type, byte length and Git blob ID against the pinned tree. Reject incomplete or substituted policy. Reject templates except for the exact zero-mandate case defined by the verified Constitution.
    - governance/HUMAN_MANDATES.md
    - governance/CONSTITUTION.md
    - governance/PROJECTS.md

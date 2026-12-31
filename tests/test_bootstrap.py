@@ -1,5 +1,6 @@
 """Offline checks for the client-to-governance handoff."""
 from pathlib import Path
+import hashlib
 import re
 import unittest
 
@@ -46,6 +47,34 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("Before each operation", apply)
         self.assertIn("Recheck compliance", apply)
         self.assertIn("authorized diagnosis and reporting", failure)
+
+    def test_zero_mandate_contract(self):
+        policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
+        self.assertIn("exact zero-mandate case", self.block)
+        self.assertIn("independently human-authored mandates", policy)
+        self.assertIn("Never infer zero mandates from a failed check", policy)
+        template_digest = "d5563e98db72c8ab1dafda0d1cf1f6b99a10926867b133b866cb7bbf85d33654"
+        self.assertIn(template_digest, policy)
+        data = (GOV / "HUMAN_MANDATES.md").read_bytes()
+        if b"Template only" in data:
+            self.assertEqual(hashlib.sha256(data).hexdigest(), template_digest)
+        else:
+            self.assertTrue(data.strip())
+            self.assertNotIn(b"[Mandate in your own words]", data)
+
+    def test_optional_branch_protection_contract(self):
+        policy = (GOV / "CONSTITUTION.md").read_text(encoding="utf-8")
+        for marker in (
+            "Branch protection is optional in all modes",
+            "live default branch and current tip",
+            "Require active instance settings, current Owner approval and verified delegation",
+            "Keep binding controls outside agent control",
+            "Require a separate automated gate blocking unattended publication",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, policy)
+        self.assertNotIn("protected live default branch", policy)
+        self.assertNotIn("branch protection", self.block.lower())
 
     def test_operations_stay_in_governance(self):
         for name, markers in {

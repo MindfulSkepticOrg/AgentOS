@@ -6,7 +6,7 @@ The governance directory contains [Human Mandates](governance/HUMAN_MANDATES.md)
 
 ## Using the framework
 
-Each installation selects a full upstream commit with completed Human Mandates. Create an independent private repository with **Use this template**. Personal configuration, memory and deployment records belong under [user/](user/README.md) in that copy. [Optional update checks](docs/SYNC.md) detect new, changed and deleted framework files. When enabled, update proposals let you review those changes in a pull request. A working fork is for framework development. See [installation and adoption](docs/DEVELOPMENT.md#owner-controlled-rollout) and the [private instance model](docs/ARCHITECTURE.md#private-instance).
+Each installation selects a full upstream commit with [zero or more Human Mandates](governance/CONSTITUTION.md#establish-governing-evidence). Create an independent private repository with **Use this template**. Personal configuration, memory and deployment records belong under [user/](user/README.md) in that copy. [Optional update checks](docs/SYNC.md) detect new, changed and deleted framework files. When enabled, update proposals let you review those changes in a pull request. A working fork is for framework development. See [installation and adoption](docs/DEVELOPMENT.md#owner-controlled-rollout) and the [private instance model](docs/ARCHITECTURE.md#private-instance).
 
 ## Getting started
 

@@ -38,7 +38,15 @@ The numbered release required every assignment to load software procedures. Name
 
 2026-12-27 · `0aeee46` replaced highest-stable-tag selection (`04e54c7`) and the later live-default-branch model (`37cd668`). Either could silently change authority. The subsequent template decision below moved control of the pin out of the instance.
 
-Keep the framework independent of individual deployments. Human Mandates stay at framework level. Owners select an immutable upstream revision and retain control of upgrades. A private instance can combine configuration and reusable memory provided note writers cannot change authority. A placeholder mandate file is ineligible for activation.
+Keep the framework independent of individual deployments. Human Mandates stay at framework level. Owners select an immutable upstream revision and retain control of upgrades. A private instance can combine configuration and reusable memory provided note writers cannot change authority. The original rule excluded placeholder files from activation.
+
+## Proposed · Allow zero mandates
+
+The unchanged distribution template explicitly represents zero mandates. Its raw digest distinguishes it from damage or incomplete edits without modifying the human-only file. Review any transition to or from zero as a governance change. Existing pins retain their original rules.
+
+## Proposed · Make branch protection optional in all modes
+
+Requiring host branch rules can prevent otherwise authorized work. Without them, writers may be able to bypass review or change configuration directly. Check effective access and keep binding controls outside agent control. Require separate authorization for writes and independent gates for unattended publication. Honor any branch rules the Owner or project has enabled.
 
 ## Proposed · Keep portable records at their source
 
