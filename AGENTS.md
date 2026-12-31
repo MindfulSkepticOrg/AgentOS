@@ -1,4 +1,4 @@
-# Maintaining AgentOS Governance
+# Maintaining AgentOS
 
 This guide covers framework maintenance. In a private instance use the installed upstream pin for authority and skills. Treat bundled copies as distribution material only. Routine use of governance by other projects does not require loading the development records.
 

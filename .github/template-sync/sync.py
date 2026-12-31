@@ -8,7 +8,7 @@ import sys
 import urllib.request
 from urllib.parse import quote
 
-SOURCE = "MindfulSkepticOrg/AgentOSGovernance"
+SOURCE = "MindfulSkepticOrg/AgentOS"
 GUIDE = "docs/TEMPLATE.md"
 BASELINE = ".github/template-sync/manifest.json"
 SETTINGS = "user/configuration/SETTINGS.md"

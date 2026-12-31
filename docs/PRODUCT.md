@@ -1,6 +1,6 @@
 # Project goals
 
-AgentOS Governance helps one person direct AI work across independent conversations and different tools. A new agent should be able to resume an assignment without inheriting a previous agent’s assumptions or needing a private chat transcript.
+AgentOS helps one person direct AI work across independent conversations and different tools. A new agent should be able to resume an assignment without inheriting a previous agent’s assumptions or needing a private chat transcript.
 
 ## Design constraints
 

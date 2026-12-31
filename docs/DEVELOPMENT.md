@@ -1,4 +1,4 @@
-# Developing and validating AgentOS Governance
+# Developing and validating AgentOS
 
 Informational installation guide. The [Constitution](../governance/CONSTITUTION.md) and [software guide](../governance/SOFTWARE.md) govern once activated. This file grants no authority.
 

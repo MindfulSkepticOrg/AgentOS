@@ -1,6 +1,6 @@
-# AgentOS Governance
+# AgentOS
 
-AgentOS Governance is a personal framework for directing AI agents across conversations, software projects and providers. It describes who can authorize work, how agents verify results and where useful knowledge belongs.
+AgentOS is a personal framework for directing AI agents across conversations, software projects and providers. It describes who can authorize work, how agents verify results and where useful knowledge belongs.
 
 The governance directory contains [Human Mandates](governance/HUMAN_MANDATES.md), the [Constitution](governance/CONSTITUTION.md), [project governance](governance/PROJECTS.md) and [software governance](governance/SOFTWARE.md). The [agent guide](AGENTS.md) helps maintainers navigate this repository.
 

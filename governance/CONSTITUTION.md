@@ -8,7 +8,7 @@ This governance applies to all agents and automation acting for the Owner, acros
 
 Apply the relevant requirements throughout every assignment and conversation, including each decision, command, tool call and other action. No task is exempt because of its simplicity, location or subject matter.
 
-When reviewing, developing or maintaining AgentOS Governance itself, follow the currently installed revision. Proposed changes have no authority until the Owner explicitly adopts a revision containing them.
+When reviewing, developing or maintaining AgentOS itself, follow the currently installed revision. Proposed changes have no authority until the Owner explicitly adopts a revision containing them.
 
 ## Authority
 
